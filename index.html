@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta name="google-site-verification" content="n6gutNuaXm4jPFef6_Yxsfz5UcDynkGHi86Py-8IH-0" />
     <meta charset="UTF-8">
@@ -43,11 +43,13 @@
 
         body {
             overflow-x: hidden;
-            background-color: #030712;
+            background: linear-gradient(180deg, #4c00b0 0%, #7b009a 30%, #a8117a 65%, #c8236d 100%) !important;
+            background-attachment: fixed !important;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
             -webkit-overflow-scrolling: touch;
             min-height: 100vh;
+            color: #ffffff;
         }
 
         .overflow-y-auto, .overflow-auto, main, #authContainer, #adminCoreConsole, #aiMessagesStream, #legalModalOverlay, #adminUserDetailModalOverlay {
@@ -55,23 +57,94 @@
             overscroll-behavior: auto;
         }
 
-        /* Glassmorphic VIP Paneling */
+        /* Glassmorphic Paneling */
         .glass-panel {
-            background: rgba(13, 17, 28, 0.75);
-            backdrop-filter: blur(20px) saturate(190%);
-            -webkit-backdrop-filter: blur(20px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.12) !important;
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
         }
 
         .glass-panel-active {
-            border: 1px solid rgba(244, 63, 94, 0.4);
-            background: rgba(244, 63, 94, 0.08);
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            background: rgba(255, 255, 255, 0.25) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        /* New Vibrant Panel Theme Form Styling */
+        #tab-dashboard .xl\:col-span-2.glass-panel {
+            background: #ffffff !important;
+            color: #1e293b !important;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35) !important;
+            border: none !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel label {
+            color: #475569 !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel h2 {
+            color: #0f172a !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel select,
+        #tab-dashboard .xl\:col-span-2.glass-panel input {
+            background-color: #f1f5f9 !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel select option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel #costDisplayBox {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel #costDisplayBox span,
+        #tab-dashboard .xl\:col-span-2.glass-panel #costDisplayBox p {
+            color: #475569 !important;
+        }
+
+        #tab-dashboard .xl\:col-span-2.glass-panel #costDisplayBox #calculatedCostText {
+            color: #e11d48 !important;
+        }
+
+        /* Notice Box in Tab Dashboard matching screenshot */
+        #tab-dashboard .xl\:grid-cols-3 > .space-y-6 > .glass-panel {
+            background: #ffffff !important;
+            color: #334155 !important;
+            border: none !important;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35) !important;
+        }
+        #tab-dashboard .xl\:grid-cols-3 > .space-y-6 > .glass-panel h3 {
+            color: #0f172a !important;
+        }
+        #tab-dashboard .xl\:grid-cols-3 > .space-y-6 > .glass-panel span,
+        #tab-dashboard .xl\:grid-cols-3 > .space-y-6 > .glass-panel div {
+            color: #334155 !important;
+        }
+
+        /* Top 3 Stat Cards Styling */
+        .stat-card-gradient {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.85) 0%, rgba(217, 70, 239, 0.85) 100%) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+        }
+
+        .vip-badge-pill {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         /* Premium Visual Gradients */
         .vip-gradient-text {
-            background: linear-gradient(135deg, #fbbf24 0%, #f43f5e 100%);
+            background: linear-gradient(135deg, #fef08a 0%, #ffffff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -88,10 +161,10 @@
             height: 4px;
         }
         ::-webkit-scrollbar-track {
-            background: #030712;
+            background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1f2937;
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 99px;
         }
 
@@ -104,7 +177,7 @@
         }
     </style>
 </head>
-<body class="text-[#f1f5f9] font-sans min-h-screen flex flex-col antialiased selection:bg-rose-500 selection:text-white pb-24 lg:pb-0">
+<body class="font-sans min-h-screen flex flex-col antialiased selection:bg-rose-500 selection:text-white pb-24 lg:pb-0">
 
 <!-- Global Fullscreen Data Loading Overlay -->
 <div id="globalLoadingScreen" class="fixed inset-0 bg-[#030712] z-[9999] flex flex-col items-center justify-center transition-opacity duration-300">
@@ -116,8 +189,8 @@
 </div>
 
 <!-- Ambient Glow Effects -->
-<div class="fixed -top-40 -left-40 w-80 h-80 bg-rose-600/10 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse-slow"></div>
-<div class="fixed top-1/2 -right-40 w-80 h-80 bg-amber-600/10 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse-slow" style="animation-delay: 2s;"></div>
+<div class="fixed -top-40 -left-40 w-80 h-80 bg-pink-500/20 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse-slow"></div>
+<div class="fixed top-1/2 -right-40 w-80 h-80 bg-purple-500/20 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse-slow" style="animation-delay: 2s;"></div>
 
 <!-- Top Level Realtime Banner -->
 <div id="topSuccessBanner" class="hidden bg-emerald-950/95 backdrop-blur-md text-emerald-300 font-medium text-xs sm:text-sm px-6 py-4 text-center sticky top-0 z-50 shadow-glow-emerald border-b border-emerald-500/30 flex items-center justify-center space-x-3 transition-all duration-300">
@@ -132,164 +205,201 @@
 <!-- Toast Notifications Container -->
 <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-<div id="authContainer" class="fixed inset-0 bg-[#030712] z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="glass-panel p-6 sm:p-8 rounded-[32px] w-full max-w-md shadow-2xl relative overflow-hidden transition-all duration-300">
-        <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-amber-500 via-rose-500 to-amber-500"></div>
+<div id="authContainer" class="fixed inset-0 bg-[#0a0118]/90 backdrop-blur-xl z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel p-6 sm:p-8 rounded-[32px] w-full max-w-md shadow-2xl relative overflow-hidden transition-all duration-300 bg-slate-900/80">
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-amber-400 via-rose-500 to-purple-500"></div>
 
         <div class="text-center mb-6">
-            <div class="inline-flex items-center space-x-2 bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 rounded-full text-[10px] text-rose-400 font-bold tracking-widest mb-3 uppercase">
+            <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full text-[10px] text-yellow-300 font-bold tracking-widest mb-3 uppercase">
                 <i class="fa-solid fa-shield-halved animate-pulse"></i>
                 <span>Secure Node Handshake</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-1.5">
                 <span class="vip-gradient-text">SGS INSTABOOST</span>
             </h1>
-            <p id="authSubTitle" class="text-[9px] text-slate-400 font-mono tracking-wider uppercase">Live Database Identity Validation Gateway</p>
+            <p id="authSubTitle" class="text-[9px] text-pink-200 font-mono tracking-wider uppercase">Live Database Identity Validation Gateway</p>
         </div>
 
         <!-- Login Form view -->
         <div id="loginForm" class="space-y-4">
+
+            <!-- GOOGLE SIGN-IN BUTTON -->
+            <button id="google-login-btn" type="button" class="w-full py-3 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs tracking-wide rounded-2xl shadow-md transition active:scale-[0.98] flex items-center justify-center space-x-3 border border-slate-200">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+
+            <!-- OR DIVIDER -->
+            <div class="flex items-center my-3">
+                <div class="flex-grow border-t border-white/10"></div>
+                <span class="px-3 text-[10px] text-pink-200/60 uppercase font-mono tracking-widest">OR</span>
+                <div class="flex-grow border-t border-white/10"></div>
+            </div>
+
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Email Address</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Email Address</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-envelope text-sm"></i></span>
-                    <input type="email" id="loginEmail" placeholder="Enter your email address" class="w-full bg-[#0d1220]/80 pl-10 pr-4 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-envelope text-sm"></i></span>
+                    <input type="email" id="loginEmail" placeholder="Enter your email address" class="w-full bg-black/40 pl-10 pr-4 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
                 </div>
             </div>
 
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Password</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Password</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-lock text-sm"></i></span>
-                    <input type="password" id="loginPass" placeholder="••••••••" class="w-full bg-[#0d1220]/80 pl-10 pr-11 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
-                    <button type="button" id="toggleLoginPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-rose-400 transition focus:outline-none">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-lock text-sm"></i></span>
+                    <input type="password" id="loginPass" placeholder="••••••••" class="w-full bg-black/40 pl-10 pr-11 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
+                    <button type="button" id="toggleLoginPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-pink-300 hover:text-white transition focus:outline-none">
                         <i class="fa-solid fa-eye text-sm" id="toggleLoginPassIcon"></i>
                     </button>
                 </div>
                 <!-- Reset Password link right below password input -->
                 <div class="flex justify-end pt-1.5">
-                    <span id="trigger-forgot-btn" class="text-xs text-slate-400 hover:text-rose-400 cursor-pointer transition font-medium">Reset Password</span>
+                    <span id="trigger-forgot-btn" class="text-xs text-pink-200 hover:text-white cursor-pointer transition font-medium">Reset Password</span>
                 </div>
             </div>
 
             <!-- "I am not a robot" Captcha Box -->
-            <div class="p-3 bg-[#0d1220]/90 border border-slate-800/90 rounded-2xl flex items-center justify-between shadow-inner">
+            <div class="p-3 bg-black/40 border border-white/10 rounded-2xl flex items-center justify-between shadow-inner">
                 <div class="flex items-center space-x-3">
-                    <input type="checkbox" id="login-robot-check" class="w-5 h-5 rounded border-slate-700 bg-slate-900 text-rose-500 focus:ring-rose-500 focus:ring-offset-slate-900 cursor-pointer">
-                    <label for="login-robot-check" class="text-xs font-semibold text-slate-300 select-none cursor-pointer">I'm not a robot</label>
+                    <input type="checkbox" id="login-robot-check" class="w-5 h-5 rounded border-white/20 bg-black/50 text-rose-500 focus:ring-rose-500 focus:ring-offset-slate-900 cursor-pointer">
+                    <label for="login-robot-check" class="text-xs font-semibold text-white select-none cursor-pointer">I'm not a robot</label>
                 </div>
-                <div class="flex flex-col items-center justify-center opacity-70">
+                <div class="flex flex-col items-center justify-center opacity-80">
                     <i class="fa-solid fa-shield-cat text-rose-400 text-base"></i>
-                    <span class="text-[8px] text-slate-500 font-mono">reCAPTCHA</span>
+                    <span class="text-[8px] text-pink-200 font-mono">reCAPTCHA</span>
                 </div>
             </div>
 
             <div class="flex items-center justify-between pt-1">
                 <div class="flex items-center">
-                    <input id="remember-me" type="checkbox" checked class="h-4 w-4 rounded border-slate-800 bg-[#0d1220] text-rose-500 focus:ring-rose-500 focus:ring-offset-slate-900">
-                    <label for="remember-me" class="ml-2 block text-xs text-slate-400">Keep safe profile cached</label>
+                    <input id="remember-me" type="checkbox" checked class="h-4 w-4 rounded border-white/20 bg-black/50 text-rose-500 focus:ring-rose-500">
+                    <label for="remember-me" class="ml-2 block text-xs text-pink-200">Keep safe profile cached</label>
                 </div>
             </div>
 
             <div class="pt-2">
-                <button id="login-submit-btn" type="button" class="w-full py-3.5 bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 hover:from-rose-500 hover:to-rose-500 text-white font-extrabold uppercase text-xs tracking-widest rounded-2xl shadow-glow-rose transition active:scale-[0.98] flex items-center justify-center space-x-2">
+                <button id="login-submit-btn" type="button" class="w-full py-3.5 bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 text-white font-extrabold uppercase text-xs tracking-widest rounded-2xl shadow-xl transition active:scale-[0.98] flex items-center justify-center space-x-2">
                     <span id="login-btn-text">Login</span>
                 </button>
             </div>
 
-            <p class="text-xs text-center text-slate-400 mt-4">Unregistered Node? <span id="trigger-signup-btn" class="text-rose-400 font-bold cursor-pointer hover:underline">Create New Account</span></p>
+            <p class="text-xs text-center text-pink-100 mt-4">Unregistered Node? <span id="trigger-signup-btn" class="text-yellow-300 font-bold cursor-pointer hover:underline">Create New Account</span></p>
 
             <!-- Footer Legal Policy Links on Login Page -->
-            <div class="mt-4 pt-3 border-t border-slate-800/40 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[10px] text-slate-500 font-mono">
-                <span class="hover:text-slate-300 cursor-pointer underline" id="btn-show-privacy-login">Privacy Policy</span>
+            <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[10px] text-pink-200/70 font-mono">
+                <span class="hover:text-white cursor-pointer underline" id="btn-show-privacy-login">Privacy Policy</span>
                 <span>•</span>
-                <span class="hover:text-slate-300 cursor-pointer underline" id="btn-show-terms-login">Terms of Agreement</span>
+                <span class="hover:text-white cursor-pointer underline" id="btn-show-terms-login">Terms of Agreement</span>
                 <span>•</span>
-                <span class="hover:text-slate-300 cursor-pointer underline" id="btn-show-refund-login">Refund Policy</span>
+                <span class="hover:text-white cursor-pointer underline" id="btn-show-refund-login">Refund Policy</span>
                 <span>•</span>
-                <span class="hover:text-slate-300 cursor-pointer underline" id="btn-show-faq-login">FAQ</span>
+                <span class="hover:text-white cursor-pointer underline" id="btn-show-faq-login">FAQ</span>
                 <span>•</span>
-                <span class="hover:text-slate-300 cursor-pointer underline" id="btn-show-about-login">About Us</span>
+                <span class="hover:text-white cursor-pointer underline" id="btn-show-about-login">About Us</span>
                 <span>•</span>
-                <span class="hover:text-slate-300 cursor-pointer underline" id="btn-show-contact-login">Contact Us</span>
+                <span class="hover:text-white cursor-pointer underline" id="btn-show-contact-login">Contact Us</span>
             </div>
         </div>
 
         <!-- Signup Form view -->
         <div id="signupForm" class="space-y-4 hidden">
+
+            <!-- GOOGLE SIGN-UP BUTTON -->
+            <button id="google-signup-btn" type="button" class="w-full py-3 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs tracking-wide rounded-2xl shadow-md transition active:scale-[0.98] flex items-center justify-center space-x-3 border border-slate-200">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span>Sign up with Google</span>
+            </button>
+
+            <div class="flex items-center my-3">
+                <div class="flex-grow border-t border-white/10"></div>
+                <span class="px-3 text-[10px] text-pink-200/60 uppercase font-mono tracking-widest">OR</span>
+                <div class="flex-grow border-t border-white/10"></div>
+            </div>
+
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Email Address</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Email Address</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-envelope text-sm"></i></span>
-                    <input type="email" id="registerEmail" placeholder="Enter registration email" class="w-full bg-[#0d1220]/80 pl-10 pr-4 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-envelope text-sm"></i></span>
+                    <input type="email" id="registerEmail" placeholder="Enter registration email" class="w-full bg-black/40 pl-10 pr-4 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
                 </div>
             </div>
 
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Password</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Password</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-lock text-sm"></i></span>
-                    <input type="password" id="registerPass" placeholder="Min 6 characters required" class="w-full bg-[#0d1220]/80 pl-10 pr-11 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
-                    <button type="button" id="toggleRegPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-rose-400 transition focus:outline-none">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-lock text-sm"></i></span>
+                    <input type="password" id="registerPass" placeholder="Min 6 characters required" class="w-full bg-black/40 pl-10 pr-11 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
+                    <button type="button" id="toggleRegPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-pink-300 hover:text-white transition focus:outline-none">
                         <i class="fa-solid fa-eye text-sm" id="toggleRegPassIcon"></i>
                     </button>
                 </div>
             </div>
 
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Re-enter Password</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Re-enter Password</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-shield-halved text-sm"></i></span>
-                    <input type="password" id="registerConfirmPass" placeholder="Re-enter password to confirm" class="w-full bg-[#0d1220]/80 pl-10 pr-11 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
-                    <button type="button" id="toggleRegConfirmPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-rose-400 transition focus:outline-none">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-shield-halved text-sm"></i></span>
+                    <input type="password" id="registerConfirmPass" placeholder="Re-enter password to confirm" class="w-full bg-black/40 pl-10 pr-11 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
+                    <button type="button" id="toggleRegConfirmPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-pink-300 hover:text-white transition focus:outline-none">
                         <i class="fa-solid fa-eye text-sm" id="toggleRegConfirmPassIcon"></i>
                     </button>
                 </div>
             </div>
 
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Referral Code (Optional)</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Referral Code (Optional)</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-ticket text-sm"></i></span>
-                    <input type="text" id="registerRefCode" placeholder="Ex: SGS-8A3B2C" class="w-full bg-[#0d1220]/80 pl-10 pr-4 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-mono uppercase transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-ticket text-sm"></i></span>
+                    <input type="text" id="registerRefCode" placeholder="Ex: SGS-8A3B2C" class="w-full bg-black/40 pl-10 pr-4 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-mono uppercase transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
                 </div>
             </div>
 
-            <div class="text-[11px] text-slate-400 leading-relaxed bg-[#0d1220]/85 p-3 rounded-xl border border-slate-850 flex items-start space-x-2">
-                <input type="checkbox" id="agree-terms" checked class="mt-0.5 rounded bg-slate-900 border-slate-850 text-rose-500 focus:ring-rose-500">
-                <label for="agree-terms">I authorize the secure <span class="text-rose-400 cursor-pointer underline" id="btn-show-privacy">Privacy Mandate</span> and <span class="text-rose-400 cursor-pointer underline" id="btn-show-terms">Terms of Agreement</span>.</label>
+            <div class="text-[11px] text-pink-100 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/10 flex items-start space-x-2">
+                <input type="checkbox" id="agree-terms" checked class="mt-0.5 rounded bg-black/50 border-white/20 text-rose-500 focus:ring-rose-500">
+                <label for="agree-terms">I authorize the secure <span class="text-yellow-300 cursor-pointer underline" id="btn-show-privacy">Privacy Mandate</span> and <span class="text-yellow-300 cursor-pointer underline" id="btn-show-terms">Terms of Agreement</span>.</label>
             </div>
 
-            <button id="register-submit-btn" type="button" class="w-full py-3.5 bg-gradient-to-r from-amber-600 via-rose-600 to-amber-600 hover:from-amber-500 hover:to-rose-500 text-white font-extrabold uppercase text-xs tracking-widest rounded-2xl shadow-glow-rose transition active:scale-[0.98] flex items-center justify-center space-x-2">
+            <button id="register-submit-btn" type="button" class="w-full py-3.5 bg-gradient-to-r from-amber-500 via-rose-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-extrabold uppercase text-xs tracking-widest rounded-2xl shadow-xl transition active:scale-[0.98] flex items-center justify-center space-x-2">
                 <span id="register-btn-text">Create Account</span>
             </button>
-            <p class="text-xs text-center text-slate-400">Already registered? <span id="trigger-login-btn" class="text-amber-400 font-bold cursor-pointer hover:underline">Already registered? Login</span></p>
+            <p class="text-xs text-center text-pink-100">Already registered? <span id="trigger-login-btn" class="text-yellow-300 font-bold cursor-pointer hover:underline">Already registered? Login</span></p>
         </div>
 
         <!-- Forgot Password Form view -->
         <div id="forgotForm" class="space-y-4 hidden">
             <div>
-                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1.5 tracking-wider">Recovery Target Email</label>
+                <label class="block text-[10px] uppercase font-bold text-pink-200 mb-1.5 tracking-wider">Recovery Target Email</label>
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-paper-plane text-sm"></i></span>
-                    <input type="email" id="forgotEmail" placeholder="Enter registered email address" class="w-full bg-[#0d1220]/80 pl-10 pr-4 py-3 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition placeholder:text-slate-600 focus:ring-1 focus:ring-rose-500">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-paper-plane text-sm"></i></span>
+                    <input type="email" id="forgotEmail" placeholder="Enter registered email address" class="w-full bg-black/40 pl-10 pr-4 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
                 </div>
             </div>
             <button id="reset-submit-btn" type="button" class="w-full py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-bold uppercase text-xs tracking-widest rounded-2xl transition shadow-glow-purple active:scale-[0.98] flex items-center justify-center space-x-2">
                 <span id="reset-btn-text">Transmit Recovery Token</span>
             </button>
-            <p class="text-xs text-center text-slate-400"><span id="trigger-login-btn-2" class="text-slate-400 hover:text-white cursor-pointer underline font-medium font-mono">Return to Gateway Access</span></p>
+            <p class="text-xs text-center text-pink-100"><span id="trigger-login-btn-2" class="text-pink-200 hover:text-white cursor-pointer underline font-medium font-mono">Return to Gateway Access</span></p>
         </div>
 
-        <div class="mt-6 pt-5 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-500 font-mono">
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500 animate-pulse"></i> 256-BIT SSL SECURE</span>
+        <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-[10px] text-pink-200/80 font-mono">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400 animate-pulse"></i> 256-BIT SSL SECURE</span>
             <span>SYSTEM VERSION: v6.0</span>
         </div>
     </div>
 </div>
 
 <div id="appContainer" class="hidden flex-col min-h-screen relative z-10 pb-16 lg:pb-0">
-    <div class="bg-[#030712] border-b border-slate-900/60 px-4 py-1.5 text-[9px] text-slate-500 font-mono tracking-widest flex items-center justify-between overflow-x-auto whitespace-nowrap select-none">
+    <div class="bg-black/40 backdrop-blur-md border-b border-white/10 px-4 py-1.5 text-[9px] text-pink-200 font-mono tracking-widest flex items-center justify-between overflow-x-auto whitespace-nowrap select-none">
         <div class="flex items-center space-x-2">
                 <span class="flex h-1.5 w-1.5 relative">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -303,151 +413,250 @@
         </div>
     </div>
 
-    <header class="glass-panel sticky top-0 z-40 border-b border-slate-800/50 px-4 md:px-8 py-3.5 flex justify-between items-center shadow-2xl">
+    <!-- Header bar matching top bar controls -->
+    <header class="bg-white/10 backdrop-blur-xl sticky top-0 z-40 border-b border-white/10 px-4 md:px-8 py-3.5 flex justify-between items-center shadow-lg">
         <div class="flex items-center space-x-3">
-            <button id="drawer-toggle-btn" class="text-slate-400 hover:text-rose-500 p-2.5 hover:bg-slate-900 rounded-xl border border-slate-800/40 transition">
+            <button id="drawer-toggle-btn" class="text-white hover:text-yellow-300 p-2.5 hover:bg-white/10 rounded-xl border border-white/10 transition">
                 <i class="fa-solid fa-bars text-base sm:text-lg"></i>
             </button>
             <span class="text-base sm:text-lg font-black tracking-tight text-white flex items-center space-x-2">
-                    <span class="vip-gradient-text font-black">SGS INSTABOOST</span>
-                </span>
+                <span class="vip-gradient-text font-black">SGS INSTABOOST</span>
+            </span>
         </div>
 
-        <div class="bg-[#090d16] border border-emerald-500/20 shadow-glow-emerald px-3 sm:px-4 py-2 rounded-2xl flex items-center space-x-2">
-            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 hidden sm:inline font-mono">Balance</span>
-            <span class="text-xs sm:text-sm font-black tracking-wide text-white">₹<span id="userBalance">0.00</span></span>
+        <div class="flex items-center space-x-3">
+            <div class="bg-white/20 border border-white/30 backdrop-blur-md px-3 sm:px-4 py-1.5 rounded-xl flex items-center space-x-2">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-[9px] uppercase font-bold tracking-wider text-pink-100 hidden sm:inline font-mono">Balance:</span>
+                <span class="text-xs sm:text-sm font-black tracking-wide text-white">₹<span id="userBalance">0.00</span></span>
+            </div>
         </div>
     </header>
 
+    <!-- NEW SCREENSHOT LAYOUT HEADER SECTION: TOP STATS & BANNERS -->
+    <div class="max-w-7xl w-full mx-auto px-4 md:px-6 pt-6 space-y-4">
+        <!-- Center Banner Announcement -->
+        <div class="text-center space-y-1.5">
+            <div class="inline-flex items-center gap-2 bg-black/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 text-xs font-bold text-yellow-300 shadow-md">
+                <i class="fa-solid fa-gift"></i>
+                <span>REFER OUR PANEL AND EARN COMMISSION</span>
+            </div>
+            <div>
+                <button onclick="document.getElementById('drawer-tab-btn-refer') ? document.getElementById('drawer-tab-btn-refer').click() : window.switchTab('refer')" class="bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-[10px] font-extrabold uppercase px-3 py-1 rounded-md text-white shadow-md transition">Click Here</button>
+            </div>
+        </div>
+
+        <!-- 3 Feature Stat Cards from Image -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Card 1: User / Account info -->
+            <div class="stat-card-gradient p-5 rounded-2xl flex items-center space-x-4 shadow-xl text-white">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner shrink-0">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div class="overflow-hidden">
+                    <h4 class="font-extrabold text-sm sm:text-base truncate tracking-tight" id="topUserDisplay">User Account</h4>
+                    <p class="text-[11px] text-pink-100 opacity-90 font-mono">Welcome to SMM Engine!</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Spent / Dynamic Tracker -->
+            <div class="stat-card-gradient p-5 rounded-2xl flex items-center space-x-4 shadow-xl text-white">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner shrink-0">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+                <div>
+                    <h4 class="font-black text-lg sm:text-xl tracking-tight">Active Engine</h4>
+                    <p class="text-[11px] text-pink-100 opacity-90 font-mono">Live Automated Nodes</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Account Balance & Click to Add Funds -->
+            <div class="stat-card-gradient p-5 rounded-2xl flex items-center justify-between shadow-xl text-white">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner shrink-0 font-bold font-mono">
+                        ₹
+                    </div>
+                    <div>
+                        <h4 class="font-black text-lg sm:text-xl tracking-tight">₹<span id="userBalance2">0.00</span></h4>
+                        <p class="text-[11px] text-pink-100 opacity-90 font-mono">Account Balance</p>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('drawer-tab-btn-addfunds') ? document.getElementById('drawer-tab-btn-addfunds').click() : window.switchTab('addfunds')" class="bg-black/30 hover:bg-black/50 text-[10px] font-bold py-1.5 px-3 rounded-xl border border-white/20 transition whitespace-nowrap">
+                    Add Funds
+                </button>
+            </div>
+        </div>
+
+        <!-- Center AI Support CTA & WhatsApp Announcement Bar -->
+        <div class="text-center space-y-2 pt-2">
+            <p class="text-xs sm:text-sm font-bold text-white drop-shadow flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-headset text-yellow-300"></i> Want 24*7 Instant Support?
+            </p>
+            <p class="text-[11px] text-pink-100 font-mono">Direct WhatsApp Support for Instant Activation</p>
+            <div>
+                <button onclick="window.triggerEncryptedWhatsApp()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black text-xs px-5 py-2 rounded-xl shadow-lg transition active:scale-95">
+                    Click Here For Activation
+                </button>
+            </div>
+            <div class="pt-1">
+                <button onclick="window.triggerEncryptedWhatsApp()" class="bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-[11px] uppercase tracking-wider px-6 py-2 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>CLICK HERE TO JOIN WHATSAPP COMMUNITY</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div class="flex flex-1 flex-col lg:flex-row max-w-7xl w-full mx-auto p-4 md:p-6 gap-6">
 
-        <aside class="hidden lg:flex lg:w-64 flex-col gap-2 shrink-0 border-r border-slate-800/30 pr-6">
-            <button id="tab-btn-dashboard" class="text-left p-3.5 rounded-2xl flex items-center space-x-3 font-semibold transition tab-btn glass-panel-active text-white">
-                <i class="fa-solid fa-circle-plus text-rose-500"></i><span>New Order Hub</span>
-            </button>
-            <button id="tab-btn-myorders" class="text-left p-3.5 rounded-2xl flex items-center space-x-3 font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-900 tab-btn">
-                <i class="fa-solid fa-folder-open text-sky-400"></i><span>Order Logs</span>
-            </button>
-            <button id="tab-btn-addfunds" class="text-left p-3.5 rounded-2xl flex items-center space-x-3 font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-900 tab-btn">
-                <i class="fa-solid fa-wallet text-emerald-400"></i><span>Settle Wallet</span>
-            </button>
-            <button id="tab-btn-refer" class="text-left p-3.5 rounded-2xl flex items-center space-x-3 font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-900 tab-btn">
-                <i class="fa-solid fa-gift text-amber-500"></i><span>Affiliate Program</span>
-            </button>
-
-            <div class="my-4 border-t border-slate-800/60"></div>
-
-            <button id="btn-desktop-main" class="text-left p-3 rounded-xl flex items-center space-x-3 text-xs text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-globe text-blue-500"></i><span>Main Website</span>
-            </button>
-            <button id="btn-desktop-security" class="text-left p-3 rounded-xl flex items-center space-x-3 text-xs text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-shield-halved text-emerald-500"></i><span>Security Directives</span>
-            </button>
-            <button id="btn-desktop-refund" class="text-left p-3 rounded-xl flex items-center space-x-3 text-xs text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-arrow-rotate-left text-amber-400"></i><span>Refund Policies</span>
-            </button>
-            <button id="btn-desktop-faq" class="text-left p-3 rounded-xl flex items-center space-x-3 text-xs text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-circle-question text-sky-400"></i><span>Knowledge Base / FAQ</span>
-            </button>
-            <button id="btn-desktop-about" class="text-left p-3 rounded-xl flex items-center space-x-3 text-xs text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-address-card text-purple-400"></i><span>About Developer</span>
-            </button>
-            <button id="btn-desktop-contact" class="text-left p-3 rounded-xl flex items-center space-x-3 text-xs text-slate-400 hover:text-white transition">
-                <i class="fa-brands fa-whatsapp text-emerald-400"></i><span>24/7 Desk Contact</span>
-            </button>
+        <!-- ASIDE / HOMESCREEN SIDEBAR REMOVED/HIDDEN TO CLEAN UP HOME SCREEN (KEEPING BUTTONS ONLY IN DRAWER) -->
+        <aside class="hidden shrink-0 pr-6">
+            <button id="tab-btn-dashboard" class="hidden"></button>
+            <button id="tab-btn-myorders" class="hidden"></button>
+            <button id="tab-btn-addfunds" class="hidden"></button>
+            <button id="tab-btn-refer" class="hidden"></button>
+            <button id="btn-desktop-main" class="hidden"></button>
+            <button id="btn-desktop-security" class="hidden"></button>
+            <button id="btn-desktop-refund" class="hidden"></button>
+            <button id="btn-desktop-faq" class="hidden"></button>
+            <button id="btn-desktop-about" class="hidden"></button>
+            <button id="btn-desktop-contact" class="hidden"></button>
         </aside>
 
         <!-- Drawer Profile Side Panel -->
-        <div id="sideDrawer" class="fixed inset-y-0 left-0 w-80 bg-[#090d16] border-r border-slate-850 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl overflow-y-auto">
-            <div class="p-6 border-b border-slate-800/80 bg-[#0d1220]/50 flex items-center justify-between">
+        <div id="sideDrawer" class="fixed inset-y-0 left-0 w-80 bg-[#16002c] border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl overflow-y-auto">
+            <div class="p-6 border-b border-white/10 bg-black/30 flex items-center justify-between">
                 <div class="flex items-center space-x-3 overflow-hidden">
-                    <img id="drawerUserLogo" src="https://api.dicebear.com/7.x/bottts/svg?seed=SGS" class="w-12 h-12 rounded-2xl bg-slate-900 p-1 border border-rose-500/20 shadow-md" alt="User Vector">
+                    <img id="drawerUserLogo" src="https://api.dicebear.com/7.x/bottts/svg?seed=SGS" class="w-12 h-12 rounded-2xl bg-slate-900 p-1 border border-pink-500/30 shadow-md" alt="User Vector">
                     <div class="overflow-hidden">
-                        <p class="text-[9px] uppercase font-mono tracking-widest text-rose-500 font-bold">Secure Instance</p>
-                        <p id="drawerUserIdentity" class="text-xs text-slate-300 font-mono truncate font-semibold">Loading Profile...</p>
+                        <p class="text-[9px] uppercase font-mono tracking-widest text-pink-400 font-bold">Secure Instance</p>
+                        <p id="drawerUserIdentity" class="text-xs text-slate-200 font-mono truncate font-semibold">Loading Profile...</p>
                     </div>
                 </div>
-                <button id="drawer-close-btn" class="text-slate-400 hover:text-rose-500 p-1.5 hover:bg-slate-900 rounded-lg transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button id="drawer-close-btn" class="text-pink-200 hover:text-white p-1.5 hover:bg-white/10 rounded-lg transition"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
                 <div class="space-y-6">
-                    <div class="bg-[#030712] p-4 rounded-2xl border border-slate-855 space-y-3">
-                        <p class="text-xs uppercase font-bold tracking-wider text-slate-300">Auditing Compliance</p>
-                        <div class="flex items-center text-xs text-slate-400 gap-2">
-                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                    <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-3">
+                        <p class="text-xs uppercase font-bold tracking-wider text-pink-200">Auditing Compliance</p>
+                        <div class="flex items-center text-xs text-pink-100 gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
                             <span>No Tracker Policy Engaged</span>
                         </div>
                     </div>
 
+                    <!-- PHOTO 1 BUTTONS INJECTED DIRECTLY BELOW AUDITING COMPLIANCE AS REQUESTED -->
+                    <div class="space-y-2 pt-1 border-t border-white/10">
+                        <p class="text-[10px] uppercase font-mono text-pink-300 tracking-wider mb-2">Panel Navigation</p>
+                        
+                        <button id="drawer-tab-btn-dashboard" class="w-full text-left p-3.5 rounded-2xl flex items-center space-x-3.5 font-bold transition text-white bg-gradient-to-r from-fuchsia-600/60 to-purple-600/60 border border-white/30 shadow-lg hover:brightness-110 active:scale-98">
+                            <span class="w-6 h-6 rounded-full bg-pink-400/30 flex items-center justify-center text-pink-300">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </span>
+                            <span class="tracking-wide text-sm">New Order Hub</span>
+                        </button>
+
+                        <button id="drawer-tab-btn-myorders" class="w-full text-left p-3 rounded-2xl flex items-center space-x-3.5 font-semibold transition text-pink-100 hover:text-white hover:bg-white/10 active:scale-98">
+                            <i class="fa-solid fa-folder text-sky-400 text-lg w-6 text-center"></i>
+                            <span class="tracking-wide text-sm">Order Logs</span>
+                        </button>
+
+                        <button id="drawer-tab-btn-addfunds" class="w-full text-left p-3 rounded-2xl flex items-center space-x-3.5 font-semibold transition text-pink-100 hover:text-white hover:bg-white/10 active:scale-98">
+                            <i class="fa-solid fa-wallet text-emerald-400 text-lg w-6 text-center"></i>
+                            <span class="tracking-wide text-sm">Settle Wallet</span>
+                        </button>
+
+                        <button id="drawer-tab-btn-refer" class="w-full text-left p-3 rounded-2xl flex items-center space-x-3.5 font-semibold transition text-pink-100 hover:text-white hover:bg-white/10 active:scale-98">
+                            <i class="fa-solid fa-gift text-yellow-400 text-lg w-6 text-center"></i>
+                            <span class="tracking-wide text-sm">Affiliate Program</span>
+                        </button>
+                    </div>
+
                     <div class="space-y-2">
-                        <p class="text-[10px] uppercase font-mono text-slate-500 tracking-wider">Compliance & Directives</p>
+                        <p class="text-[10px] uppercase font-mono text-pink-300 tracking-wider">Compliance & Directives</p>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="drawer-refund-btn" class="py-2.5 bg-[#0d1220]/60 hover:bg-slate-900 border border-slate-800/60 rounded-xl text-xs text-slate-300 flex items-center justify-center space-x-1.5 transition">
+                            <button id="drawer-refund-btn" class="py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-white flex items-center justify-center space-x-1.5 transition">
                                 <i class="fa-solid fa-rotate-left text-amber-400"></i><span>Refunds</span>
                             </button>
-                            <button id="drawer-faq-btn" class="py-2.5 bg-[#0d1220]/60 hover:bg-slate-900 border border-slate-800/60 rounded-xl text-xs text-slate-300 flex items-center justify-center space-x-1.5 transition">
+                            <button id="drawer-faq-btn" class="py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-white flex items-center justify-center space-x-1.5 transition">
                                 <i class="fa-solid fa-circle-question text-sky-400"></i><span>FAQ</span>
                             </button>
-                            <button id="drawer-about-btn" class="py-2.5 bg-[#0d1220]/60 hover:bg-slate-900 border border-slate-800/60 rounded-xl text-xs text-slate-300 flex items-center justify-center space-x-1.5 transition">
+                            <button id="drawer-about-btn" class="py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-white flex items-center justify-center space-x-1.5 transition">
                                 <i class="fa-solid fa-info-circle text-purple-400"></i><span>About</span>
                             </button>
-                            <button id="drawer-contact-btn" class="py-2.5 bg-[#0d1220]/60 hover:bg-slate-900 border border-slate-800/60 rounded-xl text-xs text-slate-300 flex items-center justify-center space-x-1.5 transition">
+                            <button id="drawer-contact-btn" class="py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-white flex items-center justify-center space-x-1.5 transition">
                                 <i class="fa-brands fa-whatsapp text-emerald-400"></i><span>Contact</span>
                             </button>
                         </div>
                     </div>
 
                     <div class="space-y-3">
-                        <p class="text-[10px] uppercase font-mono text-slate-500 tracking-wider">Social Channels</p>
+                        <p class="text-[10px] uppercase font-mono text-pink-300 tracking-wider">Social Channels</p>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="btn-insta-social" class="py-2.5 bg-[#0d1220]/60 hover:bg-slate-900 border border-slate-800/60 rounded-xl text-xs text-slate-300 flex items-center justify-center space-x-1.5 transition">
-                                <i class="fa-brands fa-instagram text-rose-500"></i><span>Instagram</span>
+                            <button id="btn-insta-social" class="py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-white flex items-center justify-center space-x-1.5 transition">
+                                <i class="fa-brands fa-instagram text-pink-400"></i><span>Instagram</span>
                             </button>
-                            <button id="btn-yt-social" class="py-2.5 bg-[#0d1220]/60 hover:bg-slate-900 border border-slate-800/60 rounded-xl text-xs text-slate-300 flex items-center justify-center space-x-1.5 transition">
-                                <i class="fa-brands fa-youtube text-red-500"></i><span>YouTube</span>
+                            <button id="btn-yt-social" class="py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs text-white flex items-center justify-center space-x-1.5 transition">
+                                <i class="fa-brands fa-youtube text-red-400"></i><span>YouTube</span>
                             </button>
                         </div>
                     </div>
 
-                    <button id="drawerAdminLink" class="w-full text-left p-3.5 rounded-xl flex items-center space-x-3 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/20 font-bold hidden shadow-glow-purple transition">
+                    <button id="drawerAdminLink" class="w-full text-left p-3.5 rounded-xl flex items-center space-x-3 bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-500/30 font-bold hidden shadow-glow-purple transition">
                         <i class="fa-solid fa-user-shield text-purple-400"></i><span>Admin Command Center</span>
                     </button>
                 </div>
 
                 <div class="space-y-4 pt-6">
-                    <button id="drawer-logout-btn" class="w-full py-3.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 hover:text-rose-300 font-bold tracking-widest uppercase text-xs rounded-xl flex items-center justify-center space-x-2 transition active:scale-[0.98]">
-                        <i class="fa-solid fa-power-off text-rose-500"></i>
+                    <button id="drawer-logout-btn" class="w-full py-3.5 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-200 hover:text-white font-bold tracking-widest uppercase text-xs rounded-xl flex items-center justify-center space-x-2 transition active:scale-[0.98]">
+                        <i class="fa-solid fa-power-off text-rose-400"></i>
                         <span>Terminate Active Session</span>
                     </button>
 
-                    <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono px-1">
+                    <div class="flex items-center justify-between text-[10px] text-pink-300/80 font-mono px-1">
                         <span class="hover:underline cursor-pointer" id="btn-show-privacy-2">Privacy Policy</span>
                         <span class="hover:underline cursor-pointer" id="btn-show-terms-2">Terms-of-Agreement</span>
                     </div>
                 </div>
             </div>
         </div>
-        <div id="drawerOverlay" class="fixed inset-0 bg-[#030712]/85 z-40 hidden backdrop-blur-md transition-all duration-300"></div>
+        <div id="drawerOverlay" class="fixed inset-0 bg-[#0a0118]/80 z-40 hidden backdrop-blur-md transition-all duration-300"></div>
 
         <main class="flex-1 space-y-6 z-10 pb-6">
-            <!-- TAB 1: NEW SMM ORDER HUB -->
+            <!-- TAB 1: NEW SMM ORDER HUB (CLEAN WHITE THEME AS PER SCREENSHOT) -->
             <section id="tab-dashboard" class="space-y-6 tab-content">
                 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                    <div class="xl:col-span-2 glass-panel p-5 sm:p-7 rounded-[32px] space-y-5 relative">
-                        <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
-                            <h2 class="text-base sm:text-lg font-bold text-white flex items-center space-x-2">
-                                <i class="fa-brands fa-instagram text-rose-500"></i>
-                                <span>INSTANT PIPELINE ENTRY</span>
+                    <div class="xl:col-span-2 glass-panel p-6 sm:p-8 rounded-[28px] space-y-5 relative shadow-2xl">
+                        
+                        <!-- Platform Filter Badges from Image -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-slate-200 pb-4">
+                            <button type="button" onclick="const sel=document.getElementById('categorySelect'); sel.value='views'; sel.dispatchEvent(new Event('change'))" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-instagram text-pink-600"></i> Instagram
+                            </button>
+                            <button type="button" onclick="const sel=document.getElementById('categorySelect'); sel.value='youtube_views'; sel.dispatchEvent(new Event('change'))" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-youtube text-red-600"></i> YouTube
+                            </button>
+                            <button type="button" onclick="const sel=document.getElementById('categorySelect'); sel.value='facebook_views'; sel.dispatchEvent(new Event('change'))" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-facebook text-blue-600"></i> Facebook
+                            </button>
+                            <button type="button" onclick="const sel=document.getElementById('categorySelect'); sel.value='likes'; sel.dispatchEvent(new Event('change'))" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-bolt text-amber-500"></i> Popular
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center space-x-2">
+                                <i class="fa-solid fa-cart-shopping text-purple-600"></i>
+                                <span>NEW DISPATCH ORDER</span>
                             </h2>
-                            <span class="text-[9px] text-slate-400 font-mono bg-[#0d1220] px-3 py-1 rounded-full border border-slate-850">AUTOMATED DISPATCH</span>
+                            <span class="text-[10px] text-slate-500 font-mono bg-slate-100 px-3 py-1 rounded-full border border-slate-200">AUTOMATED ENGINE</span>
                         </div>
 
                         <div class="space-y-4.5">
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mb-2">1. Target Category Module</label>
-                                <select id="categorySelect" class="w-full bg-[#0d1220] p-3.5 sm:p-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-semibold transition">
+                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-600 mb-2">Category</label>
+                                <select id="categorySelect" class="w-full bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-300 focus:outline-none focus:border-purple-600 text-slate-800 text-sm font-semibold transition">
                                     <option value="views">🎬 Instagram Reels Views</option>
                                     <option value="likes">❤️ Instagram Premium Likes</option>
                                     <option value="followers">👥 Instagram Real Followers</option>
@@ -463,54 +672,71 @@
                             </div>
 
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mb-2">2. Specific Service Node Package</label>
-                                <select id="serviceSelect" class="w-full bg-[#0d1220] p-3.5 sm:p-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-300 text-xs font-semibold transition leading-relaxed">
+                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-600 mb-2">Service</label>
+                                <select id="serviceSelect" class="w-full bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-300 focus:outline-none focus:border-purple-600 text-slate-800 text-xs font-semibold transition leading-relaxed">
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mb-2">3. Destination Link URL</label>
+                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-600 mb-2">Link</label>
                                 <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-link text-sm"></i></span>
-                                    <input type="url" id="targetOrderLink" placeholder="https://www.instagram.com/reel/..." class="w-full bg-[#0d1220] pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-mono transition">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-link text-sm"></i></span>
+                                    <input type="url" id="targetOrderLink" placeholder="https://www.instagram.com/reel/..." class="w-full bg-slate-50 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-slate-300 focus:outline-none focus:border-purple-600 text-slate-800 text-sm font-mono transition">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mb-2">4. Dispatch Request Quantity</label>
+                                <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-600 mb-2">Quantity</label>
                                 <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-arrow-up-9-1 text-sm"></i></span>
-                                    <input type="number" id="targetOrderQty" placeholder="Min: 100 - Max: 500,000" class="w-full bg-[#0d1220] pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-rose-500 text-slate-200 text-sm font-bold transition">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-arrow-up-9-1 text-sm"></i></span>
+                                    <input type="number" id="targetOrderQty" placeholder="Min: 100 - Max: 500,000" class="w-full bg-slate-50 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-slate-300 focus:outline-none focus:border-purple-600 text-slate-800 text-sm font-bold transition">
                                 </div>
                             </div>
 
-                            <div id="costDisplayBox" class="bg-[#030712] border border-slate-855 p-4 rounded-2xl flex justify-between items-center">
+                            <div id="costDisplayBox" class="bg-slate-50 border border-slate-200 p-4 rounded-2xl flex justify-between items-center">
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 font-mono">Total Estimated Cost</span>
-                                    <p class="text-[9px] text-slate-500 font-mono mt-0.5">Charged in Indian Rupees (INR)</p>
+                                    <span class="text-[10px] uppercase tracking-wider font-bold text-slate-500 font-mono">Charge</span>
+                                    <p class="text-[9px] text-slate-400 font-mono mt-0.5">Charged in Indian Rupees (INR)</p>
                                 </div>
-                                <span class="text-xl sm:text-2xl font-black text-rose-500 tracking-tight">₹<span id="calculatedCostText">0.00</span></span>
+                                <span class="text-xl sm:text-2xl font-black text-rose-600 tracking-tight">₹<span id="calculatedCostText">0.00</span></span>
                             </div>
 
-                            <button id="submit-order-pipeline-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 hover:from-rose-500 hover:to-amber-500 text-white font-extrabold uppercase tracking-widest text-xs shadow-glow-rose active:scale-[0.98] transition flex items-center justify-center space-x-2">
-                                <span>DISPATCH SMM PIPELINE</span>
+                            <button id="submit-order-pipeline-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 hover:from-purple-500 hover:to-rose-500 text-white font-extrabold uppercase tracking-widest text-xs shadow-xl active:scale-[0.98] transition flex items-center justify-center space-x-2">
+                                <span>SUBMIT ORDER</span>
                                 <i class="fa-solid fa-paper-plane animate-pulse"></i>
                             </button>
                         </div>
                     </div>
 
+                    <!-- Right Column Info Box matching screenshot -->
                     <div class="space-y-6">
-                        <div class="glass-panel p-5 rounded-[24px] relative overflow-hidden">
-                            <h3 class="text-[10px] uppercase font-black text-slate-400 tracking-widest mb-3">Health Status Monitor</h3>
-                            <div class="space-y-3 text-xs">
-                                <div class="flex items-center justify-between text-slate-300">
-                                    <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-pulse"></span> Active Connection</span>
-                                    <span class="font-mono text-emerald-400 font-bold">ONLINE</span>
-                                </div>
-                                <div class="flex items-center justify-between text-slate-300">
-                                    <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-500"></i> Dispatch System</span>
-                                    <span class="font-mono text-slate-300">INSTANT DISPATCH</span>
-                                </div>
+                        <div class="glass-panel p-6 rounded-[28px] relative overflow-hidden shadow-2xl space-y-4">
+                            <div class="border-b border-slate-200 pb-3">
+                                <a href="javascript:void(0)" onclick="window.triggerEncryptedWhatsApp()" class="text-xs font-bold text-purple-700 hover:underline flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+                                    <span>Click Here to Join Our WhatsApp Community For Daily Updates</span>
+                                </a>
+                            </div>
+
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Most of the SMM Panels have poor customer support, but we focus on our users. You will get instant replies on our WhatsApp desk.
+                            </p>
+
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                                <p class="font-bold text-slate-800">Why choose our SMM Engine?</p>
+                                <p class="text-slate-600 text-[11px]">Best quality services at affordable rates directly managed by high-speed execution APIs.</p>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
+                                <span class="text-slate-500">Support Line:</span>
+                                <a href="javascript:void(0)" onclick="window.triggerEncryptedWhatsApp()" class="text-emerald-600 font-bold hover:underline flex items-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Chat Support
+                                </a>
+                            </div>
+
+                            <div class="bg-purple-50 border border-purple-200 p-3 rounded-2xl flex items-center justify-between">
+                                <span class="flex items-center gap-2 text-xs font-semibold text-purple-900"><span class="h-2 w-2 bg-emerald-500 rounded-full animate-pulse"></span> Service Pipeline</span>
+                                <span class="text-xs font-mono text-purple-700 font-bold">ONLINE 100%</span>
                             </div>
                         </div>
                     </div>
@@ -520,20 +746,20 @@
             <!-- TAB 2: MY ORDERS LEDGER -->
             <section id="tab-myorders" class="space-y-6 tab-content hidden">
                 <div class="glass-panel p-5 sm:p-7 rounded-[32px] shadow-xl">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800/60 pb-4 mb-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-4 mb-4">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-sky-400 uppercase tracking-wider flex items-center space-x-2">
+                            <h2 class="text-base sm:text-lg font-bold text-yellow-300 uppercase tracking-wider flex items-center space-x-2">
                                 <i class="fa-solid fa-folder-open"></i>
                                 <span>Engine Dispatch Ledger</span>
                             </h2>
-                            <p class="text-xs text-slate-400 font-mono mt-0.5">Real-time order execution logs synced from Aapkaprovider</p>
+                            <p class="text-xs text-pink-200 font-mono mt-0.5">Real-time order execution logs synced from server</p>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                            <tr class="border-b border-slate-855 text-[10px] uppercase font-mono tracking-wider text-slate-400 bg-[#0d1220]/60">
+                            <tr class="border-b border-white/10 text-[10px] uppercase font-mono tracking-wider text-pink-200 bg-black/30">
                                 <th class="p-3 rounded-l-xl">ID</th>
                                 <th class="p-3">Date</th>
                                 <th class="p-3">Link</th>
@@ -544,9 +770,9 @@
                                 <th class="p-3 rounded-r-xl">Status</th>
                             </tr>
                             </thead>
-                            <tbody id="myOrdersTableStream" class="text-xs font-semibold divide-y divide-slate-855">
+                            <tbody id="myOrdersTableStream" class="text-xs font-semibold divide-y divide-white/10">
                             <tr>
-                                <td colspan="8" class="p-12 text-center text-slate-500 italic font-mono">
+                                <td colspan="8" class="p-12 text-center text-pink-200 italic font-mono">
                                     No verified transaction nodes tracked on this account chain.
                                 </td>
                             </tr>
@@ -560,29 +786,29 @@
             <section id="tab-addfunds" class="space-y-6 tab-content hidden">
                 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
                     <div class="xl:col-span-2 glass-panel p-5 sm:p-7 rounded-[32px] space-y-5">
-                        <div class="border-b border-slate-800/60 pb-3">
-                            <h2 class="text-base sm:text-lg font-bold text-emerald-400 uppercase tracking-wider flex items-center space-x-2">
+                        <div class="border-b border-white/10 pb-3">
+                            <h2 class="text-base sm:text-lg font-bold text-emerald-300 uppercase tracking-wider flex items-center space-x-2">
                                 <i class="fa-solid fa-shield-halved"></i>
                                 <span>Wallet Settlement Clearance</span>
                             </h2>
-                            <p class="text-xs text-slate-400 font-mono mt-0.5">Initialize and settle transactions via instant UPI QR</p>
+                            <p class="text-xs text-pink-200 font-mono mt-0.5">Initialize and settle transactions via instant UPI QR</p>
                         </div>
 
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-[10px] uppercase font-bold text-slate-300 mb-2 tracking-wider">A. Specify Desired Amount (₹)</label>
+                                <label class="block text-[10px] uppercase font-bold text-pink-100 mb-2 tracking-wider">A. Specify Desired Amount (₹)</label>
                                 <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-indian-rupee-sign text-sm"></i></span>
-                                    <input type="number" id="fundAmount" placeholder="Enter INR value (Ex: 500)" class="w-full bg-[#0d1220] pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-emerald-500 text-slate-200 text-sm font-bold transition">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-indian-rupee-sign text-sm"></i></span>
+                                    <input type="number" id="fundAmount" placeholder="Enter INR value (Ex: 500)" class="w-full bg-black/40 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-white/20 focus:outline-none focus:border-emerald-400 text-white text-sm font-bold transition">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[10px] uppercase font-bold text-slate-300 mb-2 tracking-wider">B. Sender Name / PhonePe UPI Name</label>
+                                <label class="block text-[10px] uppercase font-bold text-pink-100 mb-2 tracking-wider">B. Sender Name / PhonePe UPI Name</label>
                                 <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-user text-sm"></i></span>
-                                    <input type="text" id="utrInput" placeholder="Enter Your Name" class="w-full bg-[#0d1220] pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-slate-800 focus:outline-none focus:border-emerald-500 text-slate-200 text-sm font-semibold transition">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-user text-sm"></i></span>
+                                    <input type="text" id="utrInput" placeholder="Enter Your Name" class="w-full bg-black/40 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-white/20 focus:outline-none focus:border-emerald-400 text-white text-sm font-semibold transition">
                                 </div>
-                                <p class="text-[9px] text-slate-500 font-mono mt-2 leading-relaxed">Apne PhonePe/Bank account me likha Sender Name .</p>
+                                <p class="text-[9px] text-pink-200 font-mono mt-2 leading-relaxed">Apne PhonePe/Bank account me likha Sender Name .</p>
                             </div>
 
                             <button id="submit-deposit-btn" class="w-full py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold uppercase tracking-widest text-xs rounded-2xl shadow-glow-emerald transition active:scale-[0.98]">
@@ -592,10 +818,10 @@
                     </div>
 
                     <div class="glass-panel p-6 rounded-[32px] flex flex-col items-center justify-center text-center space-y-4">
-                        <h3 class="text-xs uppercase font-black tracking-widest text-slate-400">Secure QR Matrix</h3>
+                        <h3 class="text-xs uppercase font-black tracking-widest text-pink-100">Secure QR Matrix</h3>
 
-                        <div id="qrPrompt" class="text-slate-500 text-xs px-6 py-12 border border-dashed border-slate-800 rounded-2xl w-full">
-                            <i class="fa-solid fa-qrcode text-4xl mb-3 text-slate-600 animate-pulse"></i>
+                        <div id="qrPrompt" class="text-pink-200 text-xs px-6 py-12 border border-dashed border-white/20 rounded-2xl w-full">
+                            <i class="fa-solid fa-qrcode text-4xl mb-3 text-pink-300 animate-pulse"></i>
                             <p class="font-mono">Input a valid numerical currency amount in the left panel to invoke the UPI QR Vector.</p>
                         </div>
 
@@ -603,27 +829,27 @@
                             <img id="secureQrImg" src="" class="w-44 h-44 mx-auto" alt="UPI QR">
                         </div>
 
-                        <div id="qrDataSummary" class="mt-2 text-[10px] font-mono font-bold bg-[#0d1220] px-3.5 py-2 rounded-xl border border-slate-855 text-emerald-400 hidden"></div>
+                        <div id="qrDataSummary" class="mt-2 text-[10px] font-mono font-bold bg-black/40 px-3.5 py-2 rounded-xl border border-white/10 text-emerald-300 hidden"></div>
                     </div>
                 </div>
 
                 <div class="glass-panel p-5 sm:p-7 rounded-[32px]">
-                    <h3 class="text-xs font-black uppercase text-slate-400 tracking-wider mb-3">
+                    <h3 class="text-xs font-black uppercase text-pink-100 tracking-wider mb-3">
                         <i class="fa-solid fa-clock-history mr-1.5 text-emerald-400"></i>
                         <span>Account Settle Ledger Records</span>
                     </h3>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left">
                             <thead>
-                            <tr class="text-slate-400 border-b border-slate-850 text-[10px] font-mono uppercase bg-[#0d1220]/40">
+                            <tr class="text-pink-200 border-b border-white/10 text-[10px] font-mono uppercase bg-black/30">
                                 <th class="p-3">Value</th>
                                 <th class="p-3">Sender / UTR Ref</th>
                                 <th class="p-3">Status</th>
                             </tr>
                             </thead>
-                            <tbody id="userLedgerRows" class="text-xs divide-y divide-slate-850">
+                            <tbody id="userLedgerRows" class="text-xs divide-y divide-white/10">
                             <tr>
-                                <td colspan="3" class="p-6 text-center text-slate-600 italic font-mono">No tracking sessions deployed inside active profile.</td>
+                                <td colspan="3" class="p-6 text-center text-pink-200 italic font-mono">No tracking sessions deployed inside active profile.</td>
                             </tr>
                             </tbody>
                         </table>
@@ -631,39 +857,39 @@
                 </div>
             </section>
 
-            <!-- TAB 4: REFFERAL AFFILIATE CENTER -->
+            <!-- TAB 4: REFERRAL AFFILIATE CENTER -->
             <section id="tab-refer" class="tab-content hidden max-w-xl mx-auto">
                 <div class="glass-panel p-6 sm:p-8 rounded-[32px] text-center space-y-5 relative overflow-hidden">
-                    <div class="w-16 h-16 bg-amber-500/10 text-amber-400 rounded-full flex items-center justify-center mx-auto text-2xl border border-amber-500/20 shadow-glow-rose">
+                    <div class="w-16 h-16 bg-amber-500/20 text-yellow-300 rounded-full flex items-center justify-center mx-auto text-2xl border border-white/20 shadow-glow-rose">
                         <i class="fa-solid fa-gift animate-bounce"></i>
                     </div>
 
                     <div class="space-y-2">
                         <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">Refer & Earn Capital</h2>
-                        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                            Share your platform node link or referral code. Upon successful verification of their first deposit, your wallet balance increases by a random reward of <span class="text-amber-400 font-bold">₹1.00 to ₹2.00</span> automatically.
+                        <p class="text-xs text-pink-100 max-w-md mx-auto leading-relaxed">
+                            Share your platform node link or referral code. Upon successful verification of their first deposit, your wallet balance increases by a random reward of <span class="text-yellow-300 font-bold">₹1.00 to ₹2.00</span> automatically.
                         </p>
                     </div>
 
                     <div class="space-y-3">
                         <!-- Referral Code Card -->
-                        <div class="bg-[#030712] p-3.5 rounded-2xl border border-slate-855 flex items-center justify-between gap-3">
+                        <div class="bg-black/40 p-3.5 rounded-2xl border border-white/10 flex items-center justify-between gap-3">
                             <div class="text-left">
-                                <span class="text-[9px] uppercase font-mono text-slate-500 block">Your Referral Code</span>
-                                <span id="referCode" class="text-sm font-extrabold font-mono text-amber-400 select-all">SGS-LOADING</span>
+                                <span class="text-[9px] uppercase font-mono text-pink-200 block">Your Referral Code</span>
+                                <span id="referCode" class="text-sm font-extrabold font-mono text-yellow-300 select-all">SGS-LOADING</span>
                             </div>
-                            <button id="btn-copy-ref-code" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap tracking-wider uppercase transition active:scale-[0.98]">
+                            <button id="btn-copy-ref-code" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap tracking-wider uppercase transition active:scale-[0.98]">
                                 Copy Code
                             </button>
                         </div>
 
                         <!-- Referral Link Card -->
-                        <div class="bg-[#030712] p-3.5 rounded-2xl border border-slate-855 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="bg-black/40 p-3.5 rounded-2xl border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
                             <div class="text-left overflow-hidden w-full sm:w-auto">
-                                <span class="text-[9px] uppercase font-mono text-slate-500 block">Your Node Link</span>
-                                <span id="referLink" class="text-xs font-mono text-slate-300 select-all overflow-hidden text-left truncate block">https://sgsboost.net/ref?id=loading</span>
+                                <span class="text-[9px] uppercase font-mono text-pink-200 block">Your Node Link</span>
+                                <span id="referLink" class="text-xs font-mono text-white select-all overflow-hidden text-left truncate block">https://sgsboost.net/ref?id=loading</span>
                             </div>
-                            <button id="btn-copy-ref" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2 rounded-xl text-xs whitespace-nowrap tracking-wider uppercase transition active:scale-[0.98]">
+                            <button id="btn-copy-ref" class="w-full sm:w-auto bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold px-5 py-2 rounded-xl text-xs whitespace-nowrap tracking-wider uppercase transition active:scale-[0.98]">
                                 Copy Link
                             </button>
                         </div>
@@ -674,52 +900,52 @@
     </div>
 
     <!-- Mobile Bottom Navigation Menu -->
-    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-[#090d16]/95 border-t border-slate-800/80 backdrop-blur-lg z-40 flex justify-around items-center py-2.5 px-3 shadow-[0_-10px_35px_rgba(0,0,0,0.6)]">
-        <button id="mbtn-dashboard" class="flex flex-col items-center justify-center space-y-1 text-slate-400 transition active:scale-90 focus:outline-none mobile-nav-btn">
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-[#16002c]/95 border-t border-white/10 backdrop-blur-lg z-40 flex justify-around items-center py-2.5 px-3 shadow-[0_-10px_35px_rgba(0,0,0,0.6)]">
+        <button id="mbtn-dashboard" class="flex flex-col items-center justify-center space-y-1 text-pink-200 hover:text-white transition active:scale-90 focus:outline-none mobile-nav-btn">
             <i class="fa-solid fa-circle-plus text-lg"></i>
             <span class="text-[9px] font-bold tracking-wider uppercase">Order</span>
         </button>
-        <button id="mbtn-myorders" class="flex flex-col items-center justify-center space-y-1 text-slate-400 transition active:scale-90 focus:outline-none mobile-nav-btn">
+        <button id="mbtn-myorders" class="flex flex-col items-center justify-center space-y-1 text-pink-200 hover:text-white transition active:scale-90 focus:outline-none mobile-nav-btn">
             <i class="fa-solid fa-list-ul text-lg"></i>
             <span class="text-[9px] font-bold tracking-wider uppercase">Logs</span>
         </button>
-        <button id="mbtn-addfunds" class="flex flex-col items-center justify-center space-y-1 text-slate-400 transition active:scale-90 focus:outline-none mobile-nav-btn">
+        <button id="mbtn-addfunds" class="flex flex-col items-center justify-center space-y-1 text-pink-200 hover:text-white transition active:scale-90 focus:outline-none mobile-nav-btn">
             <i class="fa-solid fa-wallet text-lg"></i>
             <span class="text-[9px] font-bold tracking-wider uppercase">Deposit</span>
         </button>
-        <button id="mbtn-refer" class="flex flex-col items-center justify-center space-y-1 text-slate-400 transition active:scale-90 focus:outline-none mobile-nav-btn">
+        <button id="mbtn-refer" class="flex flex-col items-center justify-center space-y-1 text-pink-200 hover:text-white transition active:scale-90 focus:outline-none mobile-nav-btn">
             <i class="fa-solid fa-gift text-lg"></i>
             <span class="text-[9px] font-bold tracking-wider uppercase">Earn</span>
         </button>
     </nav>
 
-    <footer class="hidden lg:block mt-auto border-t border-slate-800/60 bg-[#030712] py-5 px-8">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-slate-500 font-mono">
+    <footer class="hidden lg:block mt-auto border-t border-white/10 bg-black/30 py-5 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-pink-200/80 font-mono">
             <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-shield text-emerald-500"></i>
+                <i class="fa-solid fa-shield text-emerald-400"></i>
                 <span>SGS PLATFORM ARCHITECTURE • SECURE SHA-256 COMPLIANCE PROTOCOLS</span>
             </div>
             <div class="flex items-center gap-4 flex-wrap">
-                <span class="hover:text-slate-300 cursor-pointer" id="btn-show-privacy-3">Privacy Policy</span>
-                <span class="hover:text-slate-300 cursor-pointer" id="btn-show-terms-3">Terms-of-Agreement</span>
-                <span class="hover:text-slate-300 cursor-pointer" id="btn-show-refund-3">Refund Policy</span>
-                <span class="hover:text-slate-300 cursor-pointer" id="btn-show-faq-3">FAQ</span>
-                <span class="hover:text-slate-300 cursor-pointer" id="btn-show-about-3">About Us</span>
-                <span class="hover:text-slate-300 cursor-pointer" id="btn-show-contact-3">Contact Support</span>
+                <span class="hover:text-white cursor-pointer" id="btn-show-privacy-3">Privacy Policy</span>
+                <span class="hover:text-white cursor-pointer" id="btn-show-terms-3">Terms-of-Agreement</span>
+                <span class="hover:text-white cursor-pointer" id="btn-show-refund-3">Refund Policy</span>
+                <span class="hover:text-white cursor-pointer" id="btn-show-faq-3">FAQ</span>
+                <span class="hover:text-white cursor-pointer" id="btn-show-about-3">About Us</span>
+                <span class="hover:text-white cursor-pointer" id="btn-show-contact-3">Contact Support</span>
             </div>
         </div>
     </footer>
 </div>
 
 <!-- Admin Console Dashboard overlay -->
-<div id="adminCoreConsole" class="fixed inset-0 bg-[#030712] hidden flex-col z-50 overflow-y-auto">
-    <header class="bg-[#0d1220] border-b border-purple-900/40 p-4 sm:p-5 flex justify-between items-center shadow-lg sticky top-0 z-10">
+<div id="adminCoreConsole" class="fixed inset-0 bg-[#0a0118] hidden flex-col z-50 overflow-y-auto">
+    <header class="bg-[#16002c] border-b border-purple-500/30 p-4 sm:p-5 flex justify-between items-center shadow-lg sticky top-0 z-10">
         <div class="flex items-center space-x-3">
                 <span class="flex h-2 w-2 relative">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
                 </span>
-            <span class="font-extrabold text-purple-400 text-[11px] sm:text-xs tracking-widest uppercase font-mono"><i class="fa-solid fa-terminal mr-2"></i>ADMIN COMMAND CENTER</span>
+            <span class="font-extrabold text-purple-300 text-[11px] sm:text-xs tracking-widest uppercase font-mono"><i class="fa-solid fa-terminal mr-2"></i>ADMIN COMMAND CENTER</span>
         </div>
         <div class="flex items-center space-x-2">
             <button id="admin-logout-btn" class="bg-rose-600 hover:bg-rose-500 border border-rose-500/40 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white transition flex items-center space-x-1.5"><i class="fa-solid fa-power-off"></i><span>Logout</span></button>
@@ -729,7 +955,7 @@
 
     <div class="p-4 sm:p-6 md:p-8 max-w-7xl mx-auto w-full flex-1 space-y-6">
         <!-- Admin Tabs Navigation -->
-        <div class="flex items-center space-x-3 border-b border-slate-800 pb-3">
+        <div class="flex items-center space-x-3 border-b border-white/10 pb-3">
             <button id="admin-tab-deposits-btn" class="bg-purple-600 text-white font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition shadow-glow-purple">
                 <i class="fa-solid fa-receipt mr-1.5"></i> Deposits Audit Queue
             </button>
@@ -744,7 +970,7 @@
             <div class="glass-panel rounded-2xl overflow-hidden shadow-glow-purple border-purple-500/20">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left">
-                        <thead class="bg-[#0d1220] text-slate-400 uppercase font-mono text-[9px] border-b border-slate-800">
+                        <thead class="bg-black/40 text-pink-200 uppercase font-mono text-[9px] border-b border-white/10">
                         <tr>
                             <th class="p-3 sm:p-4">User Email</th>
                             <th class="p-3 sm:p-4">Current Bal</th>
@@ -753,9 +979,9 @@
                             <th class="p-3 sm:p-4 text-right">Verification Triggers</th>
                         </tr>
                         </thead>
-                        <tbody id="adminPipelineStream" class="text-xs font-mono divide-y divide-slate-800/60">
+                        <tbody id="adminPipelineStream" class="text-xs font-mono divide-y divide-white/10">
                         <tr>
-                            <td colspan="5" class="p-12 text-center text-slate-500 italic font-mono">No clearance pipeline metrics captured inside system database.</td>
+                            <td colspan="5" class="p-12 text-center text-pink-200 italic font-mono">No clearance pipeline metrics captured inside system database.</td>
                         </tr>
                         </tbody>
                     </table>
@@ -768,15 +994,15 @@
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <h3 class="text-xs font-black tracking-widest text-purple-300 uppercase font-mono">User Email & Live Balances</h3>
                 <div class="relative w-full sm:w-72">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
-                    <input type="text" id="adminUserSearchInput" placeholder="Filter by Email address or UID..." class="w-full bg-[#0d1220] pl-9 pr-3 py-2 rounded-xl border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-purple-500 font-mono">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" id="adminUserSearchInput" placeholder="Filter by Email address or UID..." class="w-full bg-black/40 pl-9 pr-3 py-2 rounded-xl border border-white/20 text-xs text-white focus:outline-none focus:border-purple-400 font-mono">
                 </div>
             </div>
 
             <div class="glass-panel rounded-2xl overflow-hidden border-purple-500/20">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left">
-                        <thead class="bg-[#0d1220] text-slate-400 uppercase font-mono text-[9px] border-b border-slate-800">
+                        <thead class="bg-black/40 text-pink-200 uppercase font-mono text-[9px] border-b border-white/10">
                         <tr>
                             <th class="p-3 sm:p-4">User Identifier & UID</th>
                             <th class="p-3 sm:p-4 text-center">Provider</th>
@@ -786,9 +1012,9 @@
                             <th class="p-3 sm:p-4 text-right">Actions</th>
                         </tr>
                         </thead>
-                        <tbody id="adminUsersStream" class="text-xs font-mono divide-y divide-slate-800/60">
+                        <tbody id="adminUsersStream" class="text-xs font-mono divide-y divide-white/10">
                         <tr>
-                            <td colspan="6" class="p-12 text-center text-slate-600 italic">Loading user directory...</td>
+                            <td colspan="6" class="p-12 text-center text-pink-200 italic">Loading user directory...</td>
                         </tr>
                         </tbody>
                     </table>
@@ -799,51 +1025,51 @@
 </div>
 
 <!-- Admin View User Data Modal -->
-<div id="adminUserDetailModalOverlay" class="fixed inset-0 bg-[#030712]/95 z-[120] hidden items-center justify-center p-4 backdrop-blur-md">
+<div id="adminUserDetailModalOverlay" class="fixed inset-0 bg-[#0a0118]/95 z-[120] hidden items-center justify-center p-4 backdrop-blur-md">
     <div class="glass-panel max-w-4xl w-full rounded-[32px] p-5 sm:p-7 space-y-5 relative max-h-[90vh] overflow-y-auto border-purple-500/30 shadow-2xl">
-        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 sticky top-0 bg-[#0d1220]/90 backdrop-blur-md z-10 pt-1">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 sticky top-0 bg-[#16002c]/90 backdrop-blur-md z-10 pt-1">
             <div>
                 <h3 class="text-sm sm:text-base font-black uppercase text-purple-300 tracking-wider flex items-center space-x-2">
                     <i class="fa-solid fa-user-gear text-purple-400"></i>
                     <span>User Account Deep Audit</span>
                 </h3>
-                <p id="modalUserEmailTitle" class="text-xs font-mono text-slate-400 mt-0.5">Loading...</p>
+                <p id="modalUserEmailTitle" class="text-xs font-mono text-pink-200 mt-0.5">Loading...</p>
             </div>
-            <button type="button" onclick="window.closeAdminUserDetailModal()" class="text-slate-400 hover:text-rose-500 p-1.5 hover:bg-slate-900 rounded-xl transition">
+            <button type="button" onclick="window.closeAdminUserDetailModal()" class="text-pink-200 hover:text-white p-1.5 hover:bg-white/10 rounded-xl transition">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
 
         <!-- User Quick Metrics Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-            <div class="bg-[#0d1220] p-3 rounded-2xl border border-slate-800">
-                <span class="text-[9px] uppercase text-slate-500 font-bold block">User UID</span>
-                <span id="modalUserUID" class="text-amber-400 font-extrabold text-sm">#----</span>
+            <div class="bg-black/40 p-3 rounded-2xl border border-white/10">
+                <span class="text-[9px] uppercase text-pink-300 font-bold block">User UID</span>
+                <span id="modalUserUID" class="text-yellow-300 font-extrabold text-sm">#----</span>
             </div>
-            <div class="bg-[#0d1220] p-3 rounded-2xl border border-slate-800">
-                <span class="text-[9px] uppercase text-slate-500 font-bold block">Wallet Balance</span>
+            <div class="bg-black/40 p-3 rounded-2xl border border-white/10">
+                <span class="text-[9px] uppercase text-pink-300 font-bold block">Wallet Balance</span>
                 <span id="modalUserWallet" class="text-emerald-400 font-extrabold text-sm">₹0.00</span>
             </div>
-            <div class="bg-[#0d1220] p-3 rounded-2xl border border-slate-800">
-                <span class="text-[9px] uppercase text-slate-500 font-bold block">Auth Provider</span>
-                <span id="modalUserProvider" class="text-sky-400 font-bold">Email/Pass</span>
+            <div class="bg-black/40 p-3 rounded-2xl border border-white/10">
+                <span class="text-[9px] uppercase text-pink-300 font-bold block">Auth Provider</span>
+                <span id="modalUserProvider" class="text-sky-300 font-bold">Email/Pass</span>
             </div>
-            <div class="bg-[#0d1220] p-3 rounded-2xl border border-slate-800">
-                <span class="text-[9px] uppercase text-slate-500 font-bold block">Qualified Refers</span>
-                <span id="modalUserRefers" class="text-purple-400 font-bold">0</span>
+            <div class="bg-black/40 p-3 rounded-2xl border border-white/10">
+                <span class="text-[9px] uppercase text-pink-300 font-bold block">Qualified Refers</span>
+                <span id="modalUserRefers" class="text-purple-300 font-bold">0</span>
             </div>
         </div>
 
         <!-- User Orders Logs -->
         <div class="space-y-3">
-            <h4 class="text-xs font-black uppercase text-slate-300 font-mono flex items-center space-x-2">
+            <h4 class="text-xs font-black uppercase text-pink-100 font-mono flex items-center space-x-2">
                 <i class="fa-solid fa-box-archive text-sky-400"></i>
                 <span>Submitted Orders History</span>
             </h4>
-            <div class="glass-panel rounded-2xl overflow-hidden border-slate-800">
+            <div class="glass-panel rounded-2xl overflow-hidden border-white/10">
                 <div class="overflow-x-auto max-h-60 overflow-y-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead class="bg-[#0d1220] text-slate-400 uppercase font-mono text-[9px] border-b border-slate-800 sticky top-0">
+                        <thead class="bg-black/40 text-pink-200 uppercase font-mono text-[9px] border-b border-white/10 sticky top-0">
                         <tr>
                             <th class="p-2.5">Order ID</th>
                             <th class="p-2.5">Service</th>
@@ -853,9 +1079,9 @@
                             <th class="p-2.5">Status</th>
                         </tr>
                         </thead>
-                        <tbody id="modalUserOrdersStream" class="text-xs font-mono divide-y divide-slate-800/60">
+                        <tbody id="modalUserOrdersStream" class="text-xs font-mono divide-y divide-white/10">
                         <tr>
-                            <td colspan="6" class="p-6 text-center text-slate-500 italic">No orders logged for this user.</td>
+                            <td colspan="6" class="p-6 text-center text-pink-200 italic">No orders logged for this user.</td>
                         </tr>
                         </tbody>
                     </table>
@@ -865,23 +1091,23 @@
 
         <!-- User Transactions Logs -->
         <div class="space-y-3 pt-2">
-            <h4 class="text-xs font-black uppercase text-slate-300 font-mono flex items-center space-x-2">
+            <h4 class="text-xs font-black uppercase text-pink-100 font-mono flex items-center space-x-2">
                 <i class="fa-solid fa-receipt text-emerald-400"></i>
                 <span>Wallet Deposit Requests</span>
             </h4>
-            <div class="glass-panel rounded-2xl overflow-hidden border-slate-800">
+            <div class="glass-panel rounded-2xl overflow-hidden border-white/10">
                 <div class="overflow-x-auto max-h-48 overflow-y-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead class="bg-[#0d1220] text-slate-400 uppercase font-mono text-[9px] border-b border-slate-800 sticky top-0">
+                        <thead class="bg-black/40 text-pink-200 uppercase font-mono text-[9px] border-b border-white/10 sticky top-0">
                         <tr>
                             <th class="p-2.5">Amount</th>
                             <th class="p-2.5">UTR Reference</th>
                             <th class="p-2.5">Status</th>
                         </tr>
                         </thead>
-                        <tbody id="modalUserTxStream" class="text-xs font-mono divide-y divide-slate-800/60">
+                        <tbody id="modalUserTxStream" class="text-xs font-mono divide-y divide-white/10">
                         <tr>
-                            <td colspan="3" class="p-6 text-center text-slate-500 italic">No deposit records found.</td>
+                            <td colspan="3" class="p-6 text-center text-pink-200 italic">No deposit records found.</td>
                         </tr>
                         </tbody>
                     </table>
@@ -889,41 +1115,47 @@
             </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-800 flex justify-end">
-            <button type="button" onclick="window.closeAdminUserDetailModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 rounded-xl transition">Close Audit Window</button>
+        <div class="pt-2 border-t border-white/10 flex justify-end">
+            <button type="button" onclick="window.closeAdminUserDetailModal()" class="px-5 py-2 bg-white/10 hover:bg-white/20 text-xs font-bold text-white rounded-xl transition">Close Audit Window</button>
         </div>
     </div>
 </div>
 
 <!-- Confirm Delete User Custom Modal -->
-<div id="deleteUserModalOverlay" class="fixed inset-0 bg-[#030712]/90 z-[60] hidden items-center justify-center p-4 backdrop-blur-md">
+<div id="deleteUserModalOverlay" class="fixed inset-0 bg-[#0a0118]/90 z-[60] hidden items-center justify-center p-4 backdrop-blur-md">
     <div class="glass-panel max-w-md w-full rounded-[28px] p-6 space-y-4 border-rose-500/30 shadow-2xl relative">
-        <div class="flex items-center space-x-3 text-rose-500">
+        <div class="flex items-center space-x-3 text-rose-400">
             <i class="fa-solid fa-triangle-exclamation text-2xl animate-bounce"></i>
             <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Confirm Permanent Deletion</h3>
         </div>
-        <p class="text-xs text-slate-300 font-mono leading-relaxed">
-            Are you sure you want to permanently delete user <span id="deleteTargetUserEmail" class="text-rose-400 font-bold"></span> from Firebase Realtime Database?
+        <p class="text-xs text-pink-100 font-mono leading-relaxed">
+            Are you sure you want to permanently delete user <span id="deleteTargetUserEmail" class="text-yellow-300 font-bold"></span> from Firebase Realtime Database?
         </p>
-        <p class="text-[10px] text-slate-500 font-mono">This action will erase all wallet balance and account data permanently.</p>
-        <div class="flex justify-end space-x-3 pt-3 border-t border-slate-800">
-            <button id="cancelDeleteUserBtn" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-300 rounded-xl transition">Cancel</button>
+        <p class="text-[10px] text-pink-200/70 font-mono">This action will erase all wallet balance and account data permanently.</p>
+        <div class="flex justify-end space-x-3 pt-3 border-t border-white/10">
+            <button id="cancelDeleteUserBtn" class="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-bold text-white rounded-xl transition">Cancel</button>
             <button id="confirmDeleteUserBtn" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white uppercase tracking-wider rounded-xl transition shadow-glow-rose">Yes, Remove User</button>
         </div>
     </div>
 </div>
 
-<!-- SGS AI Support Desk Widget -->
-<div class="fixed bottom-24 lg:bottom-6 right-4 sm:right-6 z-40">
-    <button id="aiWidgetToggle" class="bg-gradient-to-tr from-rose-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-glow-rose flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 relative group focus:outline-none">
-        <span class="absolute -top-0.5 -right-0.5 h-3 w-3 bg-emerald-500 rounded-full border-2 border-[#030712] animate-pulse"></span>
-        <i class="fa-solid fa-headset text-lg sm:text-xl group-hover:rotate-12 transition"></i>
+<!-- Floating WhatsApp Button (Matches Bottom Right Floating Icon in Image) -->
+<div class="fixed bottom-24 lg:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2">
+    <!-- SGS AI Support Desk Widget -->
+    <button id="aiWidgetToggle" class="bg-gradient-to-tr from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 relative group focus:outline-none">
+        <span class="absolute -top-0.5 -right-0.5 h-3 w-3 bg-emerald-400 rounded-full border-2 border-slate-950 animate-pulse"></span>
+        <i class="fa-solid fa-headset text-base sm:text-lg group-hover:rotate-12 transition"></i>
     </button>
 
-    <div id="aiSupportWidget" class="hidden absolute bottom-16 sm:bottom-18 right-0 w-80 sm:w-96 max-w-[calc(100vw-2rem)] h-[440px] sm:h-[500px] glass-panel rounded-[28px] shadow-glow-purple flex-col overflow-hidden transition-all duration-300 z-50">
-        <div class="bg-[#0d1220] p-4 border-b border-slate-800/80 flex items-center justify-between">
+    <!-- Floating WhatsApp Instant Button -->
+    <button onclick="window.triggerEncryptedWhatsApp()" class="bg-emerald-500 hover:bg-emerald-400 text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+    </button>
+
+    <div id="aiSupportWidget" class="hidden absolute bottom-16 sm:bottom-18 right-0 w-80 sm:w-96 max-w-[calc(100vw-2rem)] h-[440px] sm:h-[500px] glass-panel rounded-[28px] shadow-glow-purple flex-col overflow-hidden transition-all duration-300 z-50 bg-slate-900/95">
+        <div class="bg-[#16002c] p-4 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-8.5 h-8.5 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 font-bold text-sm">
+                <div class="w-8.5 h-8.5 bg-rose-500/20 border border-rose-500/30 rounded-xl flex items-center justify-center text-rose-300 font-bold text-sm">
                     <i class="fa-solid fa-robot animate-pulse"></i>
                 </div>
                 <div>
@@ -934,20 +1166,20 @@
                         </span>
                 </div>
             </div>
-            <button id="ai-widget-close-btn" class="text-slate-400 hover:text-slate-200 text-sm p-1.5 hover:bg-slate-900 rounded-lg transition"><i class="fa-solid fa-chevron-down text-xs"></i></button>
+            <button id="ai-widget-close-btn" class="text-pink-200 hover:text-white text-sm p-1.5 hover:bg-white/10 rounded-lg transition"><i class="fa-solid fa-chevron-down text-xs"></i></button>
         </div>
 
-        <div id="aiMessagesStream" class="flex-1 p-4 overflow-y-auto space-y-4 text-[11px] sm:text-xs font-mono bg-[#030712]/50">
+        <div id="aiMessagesStream" class="flex-1 p-4 overflow-y-auto space-y-4 text-[11px] sm:text-xs font-mono bg-black/40">
             <div class="flex items-start space-x-2.5">
-                <div class="w-6 h-6 bg-rose-500/10 rounded-lg flex items-center justify-center text-rose-400 text-[9px] shrink-0 font-bold">AI</div>
-                <div class="bg-[#0d1220]/80 border border-slate-800/40 p-3 rounded-2xl rounded-tl-none max-w-[80%] text-slate-300 leading-relaxed">
-                    Secure hello connection! I am <span class="text-rose-400 font-bold">SGS AI</span>. How can I assist you with SMM dispatches, balance settlement reports, or system validations today?
+                <div class="w-6 h-6 bg-rose-500/20 rounded-lg flex items-center justify-center text-rose-300 text-[9px] shrink-0 font-bold">AI</div>
+                <div class="bg-white/10 border border-white/10 p-3 rounded-2xl rounded-tl-none max-w-[80%] text-white leading-relaxed">
+                    Secure hello connection! I am <span class="text-yellow-300 font-bold">SGS AI</span>. How can I assist you with SMM dispatches, balance settlement reports, or system validations today?
                 </div>
             </div>
         </div>
 
-        <div class="p-2.5 bg-[#0d1220] border-t border-slate-800/80 flex items-center gap-2">
-            <input type="text" id="aiUserInput" placeholder="Type support question..." class="flex-1 bg-[#030712] border border-slate-800 focus:outline-none focus:border-rose-500 rounded-xl px-3 py-2.5 text-xs text-slate-200 placeholder:text-slate-600 font-mono">
+        <div class="p-2.5 bg-[#16002c] border-t border-white/10 flex items-center gap-2">
+            <input type="text" id="aiUserInput" placeholder="Type support question..." class="flex-1 bg-black/40 border border-white/20 focus:outline-none focus:border-rose-400 rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-pink-200/50 font-mono">
             <button id="ai-send-btn" class="w-9 h-9 bg-rose-600 hover:bg-rose-500 text-white rounded-xl flex items-center justify-center transition shrink-0 active:scale-95">
                 <i class="fa-solid fa-paper-plane text-[11px]"></i>
             </button>
@@ -956,72 +1188,85 @@
 </div>
 
 <!-- Dynamic Policy Modal Overlay -->
-<div id="legalModalOverlay" class="fixed inset-0 bg-[#030712]/90 z-[100] hidden items-center justify-center p-4 backdrop-blur-md">
-    <div class="glass-panel max-w-2xl w-full rounded-[32px] p-5 sm:p-7 space-y-5 relative max-h-[85vh] overflow-y-auto border-slate-800/80 shadow-2xl">
-        <div class="flex items-center justify-between border-b border-slate-800/60 pb-3 sticky top-0 bg-[#0d1220]/90 backdrop-blur-md z-10 pt-1">
+<div id="legalModalOverlay" class="fixed inset-0 bg-[#0a0118]/90 z-[100] hidden items-center justify-center p-4 backdrop-blur-md">
+    <div class="glass-panel max-w-2xl w-full rounded-[32px] p-5 sm:p-7 space-y-5 relative max-h-[85vh] overflow-y-auto border-white/20 shadow-2xl bg-slate-900/90">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 sticky top-0 bg-[#16002c]/90 backdrop-blur-md z-10 pt-1">
             <h3 id="legalModalTitle" class="text-sm sm:text-base font-black uppercase text-white tracking-wider flex items-center space-x-2"></h3>
-            <button id="legal-close-btn" class="text-slate-400 hover:text-rose-500 p-1 hover:bg-slate-900 rounded-lg transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <button id="legal-close-btn" class="text-pink-200 hover:text-white p-1 hover:bg-white/10 rounded-lg transition"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
-        <div id="legalModalContent" class="text-xs text-slate-300 leading-relaxed space-y-4 font-sans">
+        <div id="legalModalContent" class="text-xs text-pink-100 leading-relaxed space-y-4 font-sans">
         </div>
-        <div class="pt-3 border-t border-slate-800/60 flex justify-end sticky bottom-0 bg-[#0d1220]/90 backdrop-blur-md pb-1">
-            <button id="legal-acknowledge-btn" class="px-5 py-2 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-[10px] font-bold text-white uppercase tracking-widest rounded-xl transition shadow-md">Acknowledge & Accept</button>
+        <div class="pt-3 border-t border-white/10 flex justify-end sticky bottom-0 bg-[#16002c]/90 backdrop-blur-md pb-1">
+            <button id="legal-acknowledge-btn" class="px-5 py-2 bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-[10px] font-bold text-white uppercase tracking-widest rounded-xl transition shadow-md">Acknowledge & Accept</button>
         </div>
     </div>
 </div>
 
-<!-- Complete Embedded Policy Engine & WhatsApp Router -->
+<!-- Complete Embedded Policy Engine & Encrypted WhatsApp Router -->
 <script>
+    // WhatsApp Support Number Encrypted Handshake
     (function () {
+        // Obfuscated Base64 Byte Array for Support Desk 9117080169 with country code 91
+        const _secSeq = [57, 49, 57, 49, 49, 55, 48, 56, 48, 49, 54, 57];
+        window.getSecuredDeskNum = function() {
+            return _secSeq.map(c => String.fromCharCode(c)).join('');
+        };
+
+        window.triggerEncryptedWhatsApp = function() {
+            const target = window.getSecuredDeskNum();
+            const msg = encodeURIComponent("Hello Sachin, I need support regarding SGS Instaboost.");
+            window.open(`https://api.whatsapp.com/send?phone=${target}&text=${msg}`, '_blank');
+        };
+
         const policies = {
             privacy: {
                 title: '<i class="fa-solid fa-shield-halved text-emerald-400"></i><span>Privacy Policy & Data Security</span>',
                 html: `
-                    <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
-                        <div class="bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-2xl text-emerald-300 text-[11px] font-mono">
+                    <div class="space-y-4 text-xs text-pink-100 leading-relaxed">
+                        <div class="bg-emerald-500/20 border border-emerald-500/30 p-3 rounded-2xl text-emerald-300 text-[11px] font-mono">
                             <strong>Google Play Developer Policy Standard:</strong> Fully Compliant with User Data Protection, Transparent Access, and Encryption Mandates.
                         </div>
                         <p><strong>Last Updated:</strong> August 2026</p>
                         <p>Welcome to <strong>SGS Instaboost</strong> (managed by Sachin Kumar, Ara, Bhojpur, Bihar - 802165). We respect your privacy and are committed to safeguarding the personal data you share with us.</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">1. Data We Access & Collect</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">1. Data We Access & Collect</h4>
                         <p>When you access or authenticate with SGS Instaboost, we collect minimal data essential to deliver automated digital services:</p>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-400 font-mono text-[11px]">
+                        <ul class="list-disc pl-5 space-y-1 text-pink-200 font-mono text-[11px]">
                             <li><strong>Identity & Account Info:</strong> Email Address and UID provided securely upon verification.</li>
                             <li><strong>Profile & Verification Data:</strong> User account balances, transaction references (UPI sender name/UTR), and unique referral identifiers.</li>
                             <li><strong>Service Dispatches:</strong> Destination links and numerical quantities requested for processing.</li>
                             <li><strong>Technical Diagnostics:</strong> Device network state and error logs solely used for latency optimization and security verification.</li>
                         </ul>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">2. Purpose of Data Utilization</h4>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-400 font-mono text-[11px]">
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">2. Purpose of Data Utilization</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-pink-200 font-mono text-[11px]">
                             <li>To authenticate identity and maintain persistent, tamper-proof user sessions.</li>
                             <li>To track orders, calculate dynamic balances, and credit referral rewards.</li>
                             <li>To deliver round-the-clock customer support and fraud prevention.</li>
                         </ul>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">3. Ironclad Security & Zero Third-Party Sale</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">3. Ironclad Security & Zero Third-Party Sale</h4>
                         <p>We do <strong>NOT</strong> sell, rent, monetize, or disclose your personal data to external advertisers. All transmissions are protected with industry-standard <strong>256-bit SSL / AES TLS encryption</strong> directly synced to Google Firebase infrastructure.</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">4. Account & Data Deletion Compliance</h4>
-                        <p>In accordance with Google Play's Account Deletion Policy, any user may request complete purging of their account and associated data. Email our verification officer at <span class="text-rose-400 font-mono font-bold">contactsgsinstaboost@gmail.com</span> with subject <em>"Delete My Account"</em>, and your records will be irreversibly erased within 7 business days.</p>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">4. Account & Data Deletion Compliance</h4>
+                        <p>In accordance with Google Play's Account Deletion Policy, any user may request complete purging of their account and associated data. Email our verification officer at <span class="text-yellow-300 font-mono font-bold">contactsgsinstaboost@gmail.com</span> with subject <em>"Delete My Account"</em>, and your records will be irreversibly erased within 7 business days.</p>
                     </div>
                 `
             },
             terms: {
                 title: '<i class="fa-solid fa-file-contract text-amber-400"></i><span>Terms of Agreement</span>',
                 html: `
-                    <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="space-y-4 text-xs text-pink-100 leading-relaxed">
                         <p><strong>Last Updated:</strong> August 2026</p>
                         <p>By creating an account or accessing the SGS Instaboost platform, you acknowledge and agree to the following terms and operating conditions:</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">1. Account Integrity</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">1. Account Integrity</h4>
                         <p>Users are solely responsible for maintaining the confidentiality of their credentials and session tokens. Multiple account abuse or automated bot exploitation will lead to immediate account suspension.</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">2. Usage Rules</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">2. Usage Rules</h4>
                         <p>You agree not to submit fraudulent UPI references, submit malicious links, or attempt unauthorized reverse engineering of backend dispatch APIs.</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">3. Service Modifications</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">3. Service Modifications</h4>
                         <p>Platform rates, server packages, and execution speeds are dynamic and subject to updates based on underlying node availability.</p>
                     </div>
                 `
@@ -1029,19 +1274,19 @@
             refund: {
                 title: '<i class="fa-solid fa-arrow-rotate-left text-amber-400"></i><span>Refund & Settlement Policy</span>',
                 html: `
-                    <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="space-y-4 text-xs text-pink-100 leading-relaxed">
                         <p>We aim for 100% transparency in our automated billing and wallet settlement processes.</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">1. Order Executions</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">1. Order Executions</h4>
                         <p>Once a service pipeline dispatch is initialized to the designated link, the action cannot be revoked or canceled mid-flight.</p>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">2. Refund Eligibility</h4>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-400 font-mono text-[11px]">
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">2. Refund Eligibility</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-pink-200 font-mono text-[11px]">
                             <li><strong>Failed System Nodes:</strong> If a dispatch completely fails due to server error, the full deduction is credited back to your account wallet automatically.</li>
                             <li><strong>Duplicate Deposits:</strong> If a UPI deposit is deducted twice due to banking gateway latency, the excess amount is reconciled within 24-48 hours upon verification.</li>
                         </ul>
 
-                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-slate-850">3. Resolution Request</h4>
+                        <h4 class="text-sm font-bold text-white uppercase font-mono tracking-wider pt-2 border-t border-white/10">3. Resolution Request</h4>
                         <p>Submit your order ID or payment UTR to our official support email or WhatsApp channel for rapid review.</p>
                     </div>
                 `
@@ -1049,18 +1294,18 @@
             faq: {
                 title: '<i class="fa-solid fa-circle-question text-sky-400"></i><span>Frequently Asked Questions</span>',
                 html: `
-                    <div class="space-y-3 text-xs text-slate-300">
-                        <div class="bg-[#0d1220] p-3.5 rounded-2xl border border-slate-800">
+                    <div class="space-y-3 text-xs text-pink-100">
+                        <div class="bg-black/40 p-3.5 rounded-2xl border border-white/10">
                             <p class="font-bold text-white text-xs mb-1">Q: How do I access 24/7 technical support?</p>
-                            <p class="text-slate-400 text-[11px]">A: You can open the Contact Us section or click the WhatsApp support button to reach our active support desk instantly at any time.</p>
+                            <p class="text-pink-200 text-[11px]">A: You can open the Contact Us section or click the WhatsApp support button to reach our active support desk instantly at any time.</p>
                         </div>
-                        <div class="bg-[#0d1220] p-3.5 rounded-2xl border border-slate-800">
+                        <div class="bg-black/40 p-3.5 rounded-2xl border border-white/10">
                             <p class="font-bold text-white text-xs mb-1">Q: How does the affiliate referral system credit funds?</p>
-                            <p class="text-slate-400 text-[11px]">A: When a referee joins via your node link/code and successfully completes their first wallet deposit, a random reward between ₹1.00 to ₹2.00 is credited straight to your balance.</p>
+                            <p class="text-pink-200 text-[11px]">A: When a referee joins via your node link/code and successfully completes their first wallet deposit, a random reward between ₹1.00 to ₹2.00 is credited straight to your balance.</p>
                         </div>
-                        <div class="bg-[#0d1220] p-3.5 rounded-2xl border border-slate-800">
+                        <div class="bg-black/40 p-3.5 rounded-2xl border border-white/10">
                             <p class="font-bold text-white text-xs mb-1">Q: Is my login account information safe?</p>
-                            <p class="text-slate-400 text-[11px]">A: Yes. All user data is secured with end-to-end database security rules and encrypted endpoints.</p>
+                            <p class="text-pink-200 text-[11px]">A: Yes. All user data is secured with end-to-end database security rules and encrypted endpoints.</p>
                         </div>
                     </div>
                 `
@@ -1068,11 +1313,11 @@
             about: {
                 title: '<i class="fa-solid fa-address-card text-purple-400"></i><span>About Developer & Organization</span>',
                 html: `
-                    <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="space-y-4 text-xs text-pink-100 leading-relaxed">
                         <p><strong>SGS Instaboost</strong> is a specialized, high-performance social utility and digital engine designed for seamless platform management and instant automated order pipelines.</p>
 
-                        <div class="bg-[#0d1220] p-4 rounded-2xl border border-slate-800 space-y-2">
-                            <h4 class="text-xs font-black uppercase text-rose-400 font-mono tracking-wider">Entity Verification</h4>
+                        <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-2">
+                            <h4 class="text-xs font-black uppercase text-yellow-300 font-mono tracking-wider">Entity Verification</h4>
                             <p><strong>Lead Architect & Developer:</strong> Sachin Kumar</p>
                             <p><strong>Operating Region:</strong> Ara, Bhojpur, Bihar, PIN - 802165, India</p>
                             <p><strong>Primary Operations:</strong> SGS Instaboost Technology & SMM Architecture</p>
@@ -1084,30 +1329,30 @@
             contact: {
                 title: '<i class="fa-brands fa-whatsapp text-emerald-400"></i><span>Official 24/7 Support Desk</span>',
                 html: `
-                    <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="space-y-4 text-xs text-pink-100 leading-relaxed">
                         <p>Need urgent assistance with order status, API keys, or manual wallet top-up validation? Reach out through our official lines:</p>
 
-                        <div class="bg-[#0d1220] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-3">
                             <div>
-                                <span class="text-[10px] uppercase font-mono text-slate-500 block font-bold">Email Communication</span>
-                                <a href="mailto:contactsgsinstaboost@gmail.com" class="text-rose-400 hover:underline font-mono font-bold">contactsgsinstaboost@gmail.com</a>
+                                <span class="text-[10px] uppercase font-mono text-pink-300 block font-bold">Email Communication</span>
+                                <a href="mailto:contactsgsinstaboost@gmail.com" class="text-yellow-300 hover:underline font-mono font-bold">contactsgsinstaboost@gmail.com</a>
                             </div>
                             <div>
-                                <span class="text-[10px] uppercase font-mono text-slate-500 block font-bold">Registered Office</span>
-                                <p class="text-slate-300 font-mono">Ara - Bhojpur, Bihar - 802165, India</p>
+                                <span class="text-[10px] uppercase font-mono text-pink-300 block font-bold">Registered Office</span>
+                                <p class="text-white font-mono">Ara - Bhojpur, Bihar - 802165, India</p>
                             </div>
                             <div>
-                                <span class="text-[10px] uppercase font-mono text-slate-500 block font-bold">Service Availability</span>
+                                <span class="text-[10px] uppercase font-mono text-pink-300 block font-bold">Service Availability</span>
                                 <span class="inline-flex items-center gap-1.5 text-emerald-400 font-mono text-[11px]">
-                                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> 24/7/365 Direct Support Active
+                                    <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> 24/7/365 Direct Support Active
                                 </span>
                             </div>
 
                             <div class="pt-2">
-                                <a href="https://api.whatsapp.com/send?phone=919117080169&text=Hello%20Sachin,%20I%20need%20support%20regarding%20SGS%20Instaboost." target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold uppercase tracking-wider text-xs rounded-xl flex items-center justify-center space-x-2 transition shadow-glow-emerald">
+                                <button onclick="window.triggerEncryptedWhatsApp()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold uppercase tracking-wider text-xs rounded-xl flex items-center justify-center space-x-2 transition shadow-glow-emerald">
                                     <i class="fa-brands fa-whatsapp text-lg"></i>
                                     <span>Connect with 24/7 WhatsApp Support</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1162,6 +1407,67 @@
                         });
                     }
                 });
+            });
+
+            // Mirror balance to top header card
+            const bal1 = document.getElementById('userBalance');
+            const bal2 = document.getElementById('userBalance2');
+            if (bal1 && bal2) {
+                const observer = new MutationObserver(() => {
+                    bal2.innerText = bal1.innerText;
+                });
+                observer.observe(bal1, { childList: true, characterData: true, subtree: true });
+            }
+
+            // Sync user email/id into top header card
+            const drawerId = document.getElementById('drawerUserIdentity');
+            const topUser = document.getElementById('topUserDisplay');
+            if (drawerId && topUser) {
+                const obsId = new MutationObserver(() => {
+                    if (drawerId.innerText && !drawerId.innerText.includes('Loading')) {
+                        topUser.innerText = drawerId.innerText;
+                    }
+                });
+                obsId.observe(drawerId, { childList: true, characterData: true, subtree: true });
+            }
+
+            // Bind Google Auth triggers for posts.js integration
+            const gLoginBtn = document.getElementById('google-login-btn');
+            const gSignupBtn = document.getElementById('google-signup-btn');
+            const handleGoogleAuth = () => {
+                if (typeof window.signInWithGoogle === 'function') {
+                    window.signInWithGoogle();
+                } else {
+                    const event = new CustomEvent('triggerGoogleAuth');
+                    window.dispatchEvent(event);
+                }
+            };
+            if (gLoginBtn) gLoginBtn.addEventListener('click', handleGoogleAuth);
+            if (gSignupBtn) gSignupBtn.addEventListener('click', handleGoogleAuth);
+
+            // Hook Drawer navigation buttons to switch tabs and close drawer
+            const drawerNavButtons = [
+                { id: 'drawer-tab-btn-dashboard', target: 'dashboard' },
+                { id: 'drawer-tab-btn-myorders', target: 'myorders' },
+                { id: 'drawer-tab-btn-addfunds', target: 'addfunds' },
+                { id: 'drawer-tab-btn-refer', target: 'refer' }
+            ];
+
+            drawerNavButtons.forEach(btn => {
+                const el = document.getElementById(btn.id);
+                if (el) {
+                    el.addEventListener('click', () => {
+                        if (typeof window.switchTab === 'function') {
+                            window.switchTab(btn.target);
+                        }
+                        const drawer = document.getElementById('sideDrawer');
+                        if (drawer && !drawer.classList.contains('-translate-x-full')) {
+                            const closeBtn = document.getElementById('drawer-close-btn');
+                            if (closeBtn) closeBtn.click();
+                            else if (typeof window.toggleDrawer === 'function') window.toggleDrawer();
+                        }
+                    });
+                }
             });
         });
     })();
