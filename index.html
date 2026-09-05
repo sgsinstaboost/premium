@@ -24,7 +24,7 @@
                     },
                     boxShadow: {
                         'glow-rose': '0 0 30px rgba(244, 63, 94, 0.25)',
-                        'glow-emerald': '0 0 30px rgba(160, 185, 129, 0.25)',
+                        'glow-emerald': '0 0 30px rgba(16, 185, 129, 0.25)',
                         'glow-purple': '0 0 30px rgba(168, 85, 247, 0.25)',
                         'glow-amber': '0 0 30px rgba(245, 158, 11, 0.25)',
                     }
@@ -255,7 +255,7 @@
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-lock text-sm"></i></span>
                     <input type="password" id="loginPass" placeholder="••••••••" class="w-full bg-black/40 pl-10 pr-11 py-3 rounded-2xl border border-white/20 focus:outline-none focus:border-rose-400 text-white text-sm font-semibold transition placeholder:text-pink-300/50 focus:ring-1 focus:ring-rose-400">
                     <button type="button" id="toggleLoginPassBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-pink-300 hover:text-white transition focus:outline-none">
-                    <i class="fa-solid fa-eye text-sm" id="toggleLoginPassIcon"></i>
+                        <i class="fa-solid fa-eye text-sm" id="toggleLoginPassIcon"></i>
                     </button>
                 </div>
                 <!-- Reset Password link right below password input -->
@@ -467,7 +467,7 @@
                 <div>
                     <h4 class="font-black text-lg sm:text-xl tracking-tight">Active Engine</h4>
                     <p class="text-[11px] text-pink-100 opacity-90 font-mono">Live Automated Nodes</p>
-                    </div>
+                </div>
             </div>
 
             <!-- Card 3: Account Balance & Click to Add Funds -->
@@ -1060,7 +1060,7 @@
             </div>
         </div>
 
-        <!-- NEW FEATURE INJECTED: REFERRAL REFERRED USERS AND DEPOSIT AMOUNTS -->
+        <!-- REFERRAL REFERRED USERS AND DEPOSIT AMOUNTS SECTION -->
         <div id="adminReferralDeepAuditSection" class="space-y-3 pt-2">
             <div class="flex items-center justify-between">
                 <h4 class="text-xs font-black uppercase text-pink-100 font-mono flex items-center space-x-2">
@@ -1139,7 +1139,7 @@
                         </tbody>
                     </table>
                 </div>
-              </div>
+            </div>
         </div>
 
         <!-- User Transactions Logs -->
@@ -1259,7 +1259,7 @@
 <script>
     // WhatsApp Support Number Encrypted Handshake
     (function () {
-        // Obfuscated Base64 Byte Array for Support Desk 9117080169 with country code 91
+        // Obfuscated Base64 Byte Array for Support Desk with country code 91
         const _secSeq = [57, 49, 57, 49, 49, 55, 48, 56, 48, 49, 54, 57];
         window.getSecuredDeskNum = function() {
             return _secSeq.map(c => String.fromCharCode(c)).join('');
@@ -1532,6 +1532,18 @@
 
     let referralSyncUnsubscribe = null;
 
+    // Helper: Safely resolve Database reference across module & legacy scripts
+    function getSafeDatabase() {
+        if (window.firebaseDatabaseInstance) return window.firebaseDatabaseInstance;
+        if (window.db && typeof window.db === 'object' && window.db.app) return window.db;
+        if (window.firebaseApp) return getDatabase(window.firebaseApp);
+        try {
+            return getDatabase();
+        } catch (e) {
+            return null;
+        }
+    }
+
     window.syncLiveReferralData = function(selectedUID) {
         const countBadge = document.getElementById('modalUserReferredCount');
         const amountBadge = document.getElementById('modalUserReferredAmountAdded');
@@ -1539,105 +1551,151 @@
 
         if (!countBadge || !amountBadge || !listBody) return;
 
-        // Reset UI while fetching
+        let cleanUID = String(selectedUID || '').trim().replace(/^#/, '');
+        if (!cleanUID || cleanUID === '----' || cleanUID.toLowerCase().includes('loading')) {
+            return;
+        }
+
+        // Show loading state
         listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-pink-200 italic font-mono"><i class="fa-solid fa-spinner animate-spin mr-2"></i>Live syncing referral network...</td></tr>`;
 
         try {
-            const db = window.firebaseDatabaseInstance || (window.firebaseApp && getDatabase(window.firebaseApp)) || getDatabase();
-            const usersRef = ref(db, 'users');
+            // Check if compat/v8 firebase is in use
+            if (window.firebase && typeof window.firebase.database === 'function') {
+                const legacyDb = window.firebase.database();
+                legacyDb.ref('users').on('value', (snapshot) => {
+                    renderReferralSnapshot(snapshot, cleanUID);
+                }, (err) => {
+                    console.error("Referral sync error:", err);
+                    listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-rose-400 font-mono">Sync interrupted.</td></tr>`;
+                });
+                return;
+            }
 
+            // Modular SDK fallback
+            const db = getSafeDatabase();
+            if (!db) {
+                // Retry in 500ms if posts.js is still loading Firebase
+                setTimeout(() => window.syncLiveReferralData(cleanUID), 500);
+                return;
+            }
+
+            const usersRef = ref(db, 'users');
             if (referralSyncUnsubscribe) {
                 referralSyncUnsubscribe();
             }
 
             referralSyncUnsubscribe = onValue(usersRef, (snapshot) => {
-                if (!snapshot.exists()) {
-                    listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-pink-200 italic font-mono">No users found in database.</td></tr>`;
-                    countBadge.innerText = '0 Accounts';
-                    amountBadge.innerText = '₹0.00';
-                    return;
-                }
-
-                let totalCount = 0;
-                let totalFundsAdded = 0;
-                let htmlRows = '';
-
-                // Selected user's reference details
-                let cleanUID = String(selectedUID || '').trim().replace(/^#/, '');
-
-                snapshot.forEach((childSnap) => {
-                    const data = childSnap.val() || {};
-                    const key = childSnap.key;
-
-                    // Match referredBy with UID or referral code
-                    const isReferee = (data.referredBy && (
-                        data.referredBy === cleanUID ||
-                        data.referredBy === ('#' + cleanUID) ||
-                        (data.referredByCode && data.referredByCode === cleanUID)
-                    ));
-
-                    if (isReferee) {
-                        totalCount++;
-
-                        // Calculate amount added / deposits
-                        let userDepositTotal = 0;
-                        if (data.deposits && typeof data.deposits === 'object') {
-                            Object.values(data.deposits).forEach(dep => {
-                                if (dep && (dep.status === 'approved' || dep.status === 'success' || !dep.status)) {
-                                    userDepositTotal += Number(dep.amount || dep.fundAmount || 0);
-                                }
-                            });
-                        } else {
-                            userDepositTotal = Number(data.totalAdded || data.depositBalance || data.balance || 0);
-                        }
-
-                        totalFundsAdded += userDepositTotal;
-
-                        const ident = data.email || data.displayName || key;
-                        const provider = data.provider || (data.email ? 'Email/Pass' : 'Google');
-                        const joinTime = data.createdAt ? new Date(data.createdAt).toLocaleDateString() : 'Active';
-                        const liveBal = Number(data.balance || data.wallet || 0).toFixed(2);
-
-                        htmlRows += `
-                            <tr class="hover:bg-white/5 transition">
-                                <td class="p-2.5 font-bold text-white max-w-[140px] truncate" title="${ident}">${ident}</td>
-                                <td class="p-2.5 text-sky-300">${provider}</td>
-                                <td class="p-2.5 text-pink-200">${joinTime}</td>
-                                <td class="p-2.5 text-yellow-300">₹${liveBal}</td>
-                                <td class="p-2.5 text-right text-emerald-400 font-bold font-mono">₹${userDepositTotal.toFixed(2)}</td>
-                            </tr>
-                        `;
-                    }
-                });
-
-                if (totalCount === 0) {
-                    listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-pink-200 italic font-mono">No user referrals tracked for this UID.</td></tr>`;
-                } else {
-                    listBody.innerHTML = htmlRows;
-                }
-
-                countBadge.innerText = `${totalCount} Accounts`;
-                amountBadge.innerText = `₹${totalFundsAdded.toFixed(2)}`;
+                renderReferralSnapshot(snapshot, cleanUID);
             }, (error) => {
                 console.error("Referral sync live error: ", error);
                 listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-rose-400 font-mono">Database connection error.</td></tr>`;
             });
         } catch (err) {
-            console.warn("Realtime sync observer initialization:", err);
+            console.warn("Realtime sync initialization error:", err);
         }
     };
 
-    // Watch for UID changes inside the Audit modal
-    const uidSpan = document.getElementById('modalUserUID');
-    if (uidSpan) {
-        const uidObserver = new MutationObserver(() => {
-            const currentUID = uidSpan.innerText;
-            if (currentUID && currentUID !== '#----') {
-                window.syncLiveReferralData(currentUID);
+    function renderReferralSnapshot(snapshot, cleanUID) {
+        const countBadge = document.getElementById('modalUserReferredCount');
+        const amountBadge = document.getElementById('modalUserReferredAmountAdded');
+        const listBody = document.getElementById('modalUserReferralsStream');
+
+        if (!snapshot.exists()) {
+            listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-pink-200 italic font-mono">No users found in database.</td></tr>`;
+            countBadge.innerText = '0 Accounts';
+            amountBadge.innerText = '₹0.00';
+            return;
+        }
+
+        let totalCount = 0;
+        let totalFundsAdded = 0;
+        let htmlRows = '';
+        const targetClean = cleanUID.toUpperCase();
+
+        snapshot.forEach((childSnap) => {
+            const data = childSnap.val() || {};
+            const key = childSnap.key;
+
+            // Flexible Case-Insensitive Matching
+            const refBy = String(data.referredBy || '').trim().replace(/^#/, '').toUpperCase();
+            const refByCode = String(data.referredByCode || '').trim().toUpperCase();
+
+            const isReferee = (refBy === targetClean || refByCode === targetClean);
+
+            if (isReferee) {
+                totalCount++;
+
+                // Calculate funds added across deposits ledger or totalAdded
+                let userDepositTotal = 0;
+                if (data.deposits && typeof data.deposits === 'object') {
+                    Object.values(data.deposits).forEach(dep => {
+                        if (dep && (dep.status === 'approved' || dep.status === 'success' || !dep.status)) {
+                            userDepositTotal += Number(dep.amount || dep.fundAmount || 0);
+                        }
+                    });
+                } else {
+                    userDepositTotal = Number(data.totalAdded || data.depositBalance || data.balance || 0);
+                }
+
+                totalFundsAdded += userDepositTotal;
+
+                const ident = data.email || data.displayName || key;
+                const provider = data.provider || (data.email ? 'Email/Pass' : 'Google');
+                const joinTime = data.createdAt ? new Date(data.createdAt).toLocaleDateString() : 'Active';
+                const liveBal = Number(data.balance || data.wallet || 0).toFixed(2);
+
+                htmlRows += `
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-2.5 font-bold text-white max-w-[140px] truncate" title="${ident}">${ident}</td>
+                        <td class="p-2.5 text-sky-300">${provider}</td>
+                        <td class="p-2.5 text-pink-200">${joinTime}</td>
+                        <td class="p-2.5 text-yellow-300">₹${liveBal}</td>
+                        <td class="p-2.5 text-right text-emerald-400 font-bold font-mono">₹${userDepositTotal.toFixed(2)}</td>
+                    </tr>
+                `;
             }
         });
-        uidObserver.observe(uidSpan, { childList: true, characterData: true, subtree: true });
+
+        if (totalCount === 0) {
+            listBody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-pink-200 italic font-mono">No user referrals tracked for this UID.</td></tr>`;
+        } else {
+            listBody.innerHTML = htmlRows;
+        }
+
+        countBadge.innerText = `${totalCount} Accounts`;
+        amountBadge.innerText = `₹${totalFundsAdded.toFixed(2)}`;
     }
+
+    // Modal Trigger Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+        const uidSpan = document.getElementById('modalUserUID');
+        const modalOverlay = document.getElementById('adminUserDetailModalOverlay');
+
+        // Watch when UID text changes
+        if (uidSpan) {
+            const uidObserver = new MutationObserver(() => {
+                const currentUID = uidSpan.innerText;
+                if (currentUID && currentUID !== '#----') {
+                    window.syncLiveReferralData(currentUID);
+                }
+            });
+            uidObserver.observe(uidSpan, { childList: true, characterData: true, subtree: true });
+        }
+
+        // Watch when modal is shown
+        if (modalOverlay) {
+            const modalObserver = new MutationObserver(() => {
+                if (!modalOverlay.classList.contains('hidden') && uidSpan) {
+                    const currentUID = uidSpan.innerText;
+                    if (currentUID && currentUID !== '#----') {
+                        window.syncLiveReferralData(currentUID);
+                    }
+                }
+            });
+            modalObserver.observe(modalOverlay, { attributes: true, attributeFilter: ['class'] });
+        }
+    });
 </script>
 
 <!-- LINKING POSTS.JS -->
