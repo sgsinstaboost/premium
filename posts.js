@@ -400,6 +400,11 @@ if (googleBtnEl) {
     googleBtnEl.addEventListener('click', window.handleGoogleLogin);
 }
 
+const googleSignupBtnEl = document.getElementById('google-signup-btn');
+if (googleSignupBtnEl) {
+    googleSignupBtnEl.addEventListener('click', window.handleGoogleLogin);
+}
+
 window.switchTab = function(targetId) {
     document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
 
@@ -414,6 +419,19 @@ window.switchTab = function(targetId) {
     if(activeBtn) {
         activeBtn.className = "text-left p-3.5 rounded-2xl flex items-center space-x-3 font-semibold transition tab-btn glass-panel-active text-white";
     }
+
+    // Dynamic drawer buttons active style handling
+    const drawerNavButtons = ['dashboard', 'myorders', 'addfunds', 'refer'];
+    drawerNavButtons.forEach(id => {
+        const dBtn = document.getElementById(`drawer-tab-btn-${id}`);
+        if (dBtn) {
+            if (id === targetId) {
+                dBtn.className = "w-full text-left p-3.5 rounded-2xl flex items-center space-x-3.5 font-bold transition text-white bg-gradient-to-r from-fuchsia-600/60 to-purple-600/60 border border-white/30 shadow-lg hover:brightness-110 active:scale-98";
+            } else {
+                dBtn.className = "w-full text-left p-3 rounded-2xl flex items-center space-x-3.5 font-semibold transition text-pink-100 hover:text-white hover:bg-white/10 active:scale-98";
+            }
+        }
+    });
 
     document.querySelectorAll('.mobile-nav-btn').forEach(b => {
         b.classList.remove('text-rose-500', 'scale-105');
@@ -664,13 +682,13 @@ window.submitDepositToServer = async function() {
 
                     if (!isUsed) {
                         const hasAmount = rawMsg.includes(`rs.${numVal}`) ||
-                                         rawMsg.includes(`rs. ${numVal}`) ||
-                                         rawMsg.includes(`rs ${numVal}`) ||
-                                         rawMsg.includes(`rs.${floatVal}`) ||
-                                         rawMsg.includes(`rs ${floatVal}`) ||
-                                         rawMsg.includes(`₹${numVal}`) ||
-                                         rawMsg.includes(`₹${floatVal}`) ||
-                                         rawMsg.includes(`${numVal}`);
+                                          rawMsg.includes(`rs. ${numVal}`) ||
+                                          rawMsg.includes(`rs ${numVal}`) ||
+                                          rawMsg.includes(`rs.${floatVal}`) ||
+                                          rawMsg.includes(`rs ${floatVal}`) ||
+                                          rawMsg.includes(`₹${numVal}`) ||
+                                          rawMsg.includes(`₹${floatVal}`) ||
+                                          rawMsg.includes(`${numVal}`);
 
                         const nameParts = cleanNameInput.split(' ').filter(p => p.length >= 2);
                         const hasName = rawMsg.includes(cleanNameInput) ||
