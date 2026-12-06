@@ -160,6 +160,7 @@ getRedirectResult(auth).catch((err) => {
 const serviceRepository = {
     views: [
         { name: "14237 - 🚀 Instagram Reels Views (Instant Start 🔥) | 500K/Day 🚀 | Cheapest ⚡ — ₹0.25 per 1000", cost: 0.25 },
+        { name: "14602 - 🚀 Instagram Reels Views (Instant Start 🔥) | 3million/day 🚀 | Cheapest ⚡ — ₹0.22 per 1000", cost: 0.22 },
         { name: "10558 - 🚀 Instagram Reels Views - 500K+ Hour - Instant Start ⚡ - LIMITED TIME SALE ☑️ — ₹0.30 per 1000", cost: 0.30 },
         { name: "8713 - 🚀 Instagram Reels Views | 0-5 Min Start ⚡ | 100K/hr 🚀 ⚡ — ₹0.55 per 1000", cost: 0.55 },
         { name: "12206 - 🚀 Instagram Views ( 🚀 200k per hour )( Never Stucks ) — Cancel Button Enabled ☑️ — ₹0.65 per 1000", cost: 0.65 },
