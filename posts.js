@@ -661,22 +661,12 @@ window.submitDepositToServer = async function() {
             throw new Error(data.error || "Unable to initialize PayU checkout");
         }
 
-        // Auto-submit PayU POST form to open official PayU UPI QR Checkout
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = data.payuUrl;
-        form.style.display = "none";
-
-        Object.entries(data.params).forEach(([key, val]) => {
-            const input = document.createElement("input");
-            input.type = "hidden";
-            input.name = key;
-            input.value = String(val);
-            form.appendChild(input);
-        });
-
-        document.body.appendChild(form);
-        form.submit();
+      // Redirect via approved domain bridge (sgsonlineservice.store)
+        const encodedPayload = btoa(unescape(encodeURIComponent(JSON.stringify({
+            payuUrl: data.payuUrl,
+            params: data.params
+        }))));
+        window.location.href = `https://sgsonlineservice.store/pay.html#${encodedPayload}`;
     } catch (err) {
         console.error("PayU Init Error:", err);
         window.showCustomToast("PayU Gateway Error: " + err.message, "error");
