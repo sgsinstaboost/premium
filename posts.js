@@ -678,6 +678,7 @@ window.submitDepositToServer = async function() {
     }
 };
 
+
 // Handle Automatic Redirect Back from PayU
 (function handlePayUReturnCallback() {
     const params = new URLSearchParams(window.location.search);
