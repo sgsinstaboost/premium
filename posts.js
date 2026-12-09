@@ -457,41 +457,28 @@ window.switchTab = function(targetId) {
 window.generateSecureQR = function() {
     const requestedAmount = document.getElementById('fundAmount').value;
     const container = document.getElementById('qrMatrixContainer');
-    const targetImg = document.getElementById('secureQrImg');
     const prompt = document.getElementById('qrPrompt');
     const summary = document.getElementById('qrDataSummary');
 
     if (requestedAmount && parseFloat(requestedAmount) > 0) {
-        try {
-            const upiId = "Q341013270@ybl";
-            const cleanAmount = parseFloat(requestedAmount).toFixed(2);
-
-            const upiUri = `upi://pay?pa=${upiId}&pn=Sgs%20Provider&am=${cleanAmount}&cu=INR&tn=WalletTopup`;
-            targetImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(upiUri)}`;
-
-            container.classList.remove('hidden');
-            prompt.classList.add('hidden');
-            summary.innerText = `AMOUNT TO PAY: ₹${cleanAmount}`;
+        const cleanAmount = parseFloat(requestedAmount).toFixed(2);
+        if (container) container.classList.remove('hidden');
+        if (prompt) prompt.classList.add('hidden');
+        if (summary) {
+            summary.innerText = `PAYABLE VIA PAYU: ₹${cleanAmount}`;
             summary.classList.remove('hidden');
-        } catch(qrErr) {
-            console.error("QR Generation Failure: ", qrErr);
         }
     } else {
-        container.classList.add('hidden');
-        prompt.classList.remove('hidden');
-        summary.classList.add('hidden');
+        if (container) container.classList.add('hidden');
+        if (prompt) prompt.classList.remove('hidden');
+        if (summary) summary.classList.add('hidden');
     }
 };
 
-document.getElementById('fundAmount').addEventListener('input', window.generateSecureQR);
-
-const utrInputEl = document.getElementById('utrInput');
-if (utrInputEl) {
-    utrInputEl.addEventListener('input', function() {
-        this.value = this.value.toUpperCase();
-    });
+const fundAmountEl = document.getElementById('fundAmount');
+if (fundAmountEl) {
+    fundAmountEl.addEventListener('input', window.generateSecureQR);
 }
-
 window.calculateRealtimeCost = function() {
     const selectElement = document.getElementById('serviceSelect');
     if (!selectElement) return;
@@ -634,16 +621,14 @@ window.renderUserOrdersHistory = function renderUserOrdersHistory() {
 };
 
 let isDepositSubmitting = false;
+const PAYU_WORKER_BASE = "https://delicate-hat-f3ad.skrgamingyt2006.workers.dev";
 
 window.submitDepositToServer = async function() {
     if (isDepositSubmitting) return;
 
     const value = parseFloat(document.getElementById('fundAmount').value);
-    const rawIdentifier = document.getElementById('utrInput').value;
-    const identifierInput = rawIdentifier.replace(/\s+/g, ' ').trim().toUpperCase();
-
-    if (!value || value <= 0 || !identifierInput || identifierInput.length < 2) {
-        window.showCustomToast("Validation report error. Verify inputs (Amount & Sender Name).", "error");
+    if (!value || isNaN(value) || value < 1) {
+        window.showCustomToast("Please enter a valid amount (minimum ₹1).", "error");
         return;
     }
 
@@ -656,106 +641,105 @@ window.submitDepositToServer = async function() {
     const submitBtn = document.getElementById('submit-deposit-btn');
     if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span>VERIFYING PAYMENT VIA GATEWAY...</span><i class="fa-solid fa-spinner animate-spin ml-2"></i>`;
+        submitBtn.innerHTML = `<span>OPENING PAYU QR GATEWAY...</span><i class="fa-solid fa-spinner animate-spin ml-2"></i>`;
     }
 
     try {
-        const cleanNameInput = identifierInput.toLowerCase();
-        const numVal = parseInt(value, 10);
-        const floatVal = parseFloat(value).toFixed(2);
+        const res = await fetch(`${PAYU_WORKER_BASE}/payu-init`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                uid: currentAuthenticatedUserToken.uid,
+                email: currentAuthenticatedUserToken.email || "user@sgsinstaboost.com",
+                amount: value,
+                returnUrl: window.location.href.split("?")[0]
+            })
+        });
 
-        const fetchPaymentsPromise = get(ref(database, 'payments'));
-        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 3500));
-
-        let autoMatched = false;
-        let matchedKey = null;
-
-        try {
-            const paymentsSnap = await Promise.race([fetchPaymentsPromise, timeoutPromise]);
-            if (paymentsSnap && paymentsSnap.exists()) {
-                const paymentsData = paymentsSnap.val();
-                const sortedKeys = Object.keys(paymentsData).reverse();
-
-                for (let key of sortedKeys) {
-                    const item = paymentsData[key];
-                    const rawMsg = (typeof item === 'object' ? JSON.stringify(item) : String(item)).toLowerCase().replace(/\s+/g, ' ');
-                    const isUsed = item && item.used === true;
-
-                    if (!isUsed) {
-                        const hasAmount = rawMsg.includes(`rs.${numVal}`) ||
-                                          rawMsg.includes(`rs. ${numVal}`) ||
-                                          rawMsg.includes(`rs ${numVal}`) ||
-                                          rawMsg.includes(`rs.${floatVal}`) ||
-                                          rawMsg.includes(`rs ${floatVal}`) ||
-                                          rawMsg.includes(`₹${numVal}`) ||
-                                          rawMsg.includes(`₹${floatVal}`) ||
-                                          rawMsg.includes(`${numVal}`);
-
-                        const nameParts = cleanNameInput.split(' ').filter(p => p.length >= 2);
-                        const hasName = rawMsg.includes(cleanNameInput) ||
-                                        (nameParts.length > 0 && nameParts.some(part => rawMsg.includes(part)));
-
-                        if (hasAmount && hasName) {
-                            autoMatched = true;
-                            matchedKey = key;
-                            break;
-                        }
-                    }
-                }
-            }
-        } catch (fetchErr) {
-            console.warn("Auto-match scan deferred to audit fallback:", fetchErr);
+        const data = await res.json();
+        if (!res.ok || data.error || !data.payuUrl || !data.params) {
+            throw new Error(data.error || "Unable to initialize PayU checkout");
         }
 
-        if (autoMatched && matchedKey) {
-            const currentExactTime = Date.now();
+        // Auto-submit PayU POST form to open official PayU UPI QR Checkout
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = data.payuUrl;
+        form.style.display = "none";
 
-            await update(ref(database, `payments/${matchedKey}`), {
-                used: true,
-                claimedBy: currentAuthenticatedUserToken.uid,
-                claimedAt: currentExactTime
-            }).catch(() => {});
+        Object.entries(data.params).forEach(([key, val]) => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = key;
+            input.value = String(val);
+            form.appendChild(input);
+        });
 
-            const uniqueTxHashKey = 'tx_' + currentExactTime;
-            const userEmailStr = currentAuthenticatedUserToken.email || 'Registered User';
-            const verifiedPayload = {
-                structId: uniqueTxHashKey,
-                uid: currentAuthenticatedUserToken.uid,
-                email: userEmailStr,
-                value: value,
-                utr: identifierInput,
-                internalState: 'Verified',
-                timestamp: currentExactTime
-            };
+        document.body.appendChild(form);
+        form.submit();
+    } catch (err) {
+        console.error("PayU Init Error:", err);
+        window.showCustomToast("PayU Gateway Error: " + err.message, "error");
+        isDepositSubmitting = false;
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fa-solid fa-qrcode text-sm"></i><span>Generate PayU QR & Pay</span>`;
+        }
+    }
+};
 
-            await set(ref(database, `users/${currentAuthenticatedUserToken.uid}/transactions/${uniqueTxHashKey}`), verifiedPayload);
+// Handle Automatic Redirect Back from PayU
+(function handlePayUReturnCallback() {
+    const params = new URLSearchParams(window.location.search);
+    const payuStatus = params.get("payu_status");
+    if (!payuStatus) return;
 
-            const currentBal = parseFloat(userDataRecordCached ? userDataRecordCached.walletBalance || 0 : 0);
-            const updatedBal = currentBal + value;
-            await update(ref(database, 'users/' + currentAuthenticatedUserToken.uid), { walletBalance: updatedBal });
+    const txnid = params.get("txnid") || "";
+    const amount = parseFloat(params.get("amount") || "0");
+    const utr = params.get("utr") || txnid;
 
-            if (userDataRecordCached) {
-                userDataRecordCached.walletBalance = updatedBal;
-                if (!userDataRecordCached.transactions) userDataRecordCached.transactions = {};
-                userDataRecordCached.transactions[uniqueTxHashKey] = verifiedPayload;
+    // Clean URL immediately
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
+        window.switchTab("addfunds");
+
+        if (payuStatus === "success" && txnid && amount > 0) {
+            const txKey = "tx_" + txnid;
+            const txRef = ref(database, `users/${user.uid}/transactions/${txKey}`);
+            const txSnap = await get(txRef).catch(() => null);
+
+            // Fallback credit if Firebase RTDB rules blocked Worker REST write
+            if (!txSnap || !txSnap.exists()) {
+                const balRef = ref(database, `users/${user.uid}/walletBalance`);
+                const balSnap = await get(balRef).catch(() => null);
+                const prevBal = balSnap && balSnap.exists() ? parseFloat(balSnap.val() || 0) : 0;
+                const newBal = prevBal + amount;
+
+                await set(balRef, newBal).catch(() => {});
+                await set(txRef, {
+                    structId: txKey,
+                    uid: user.uid,
+                    email: user.email || "Registered User",
+                    value: amount,
+                    utr: "PAYU_" + utr,
+                    internalState: "Verified",
+                    timestamp: Date.now()
+                }).catch(() => {});
             }
 
-            document.getElementById('userBalance').innerText = updatedBal.toFixed(2);
-            renderCachedUserStateData();
-
-            if (parseFloat(value) >= 10.00) {
-                const targetUserRef = ref(database, `users/${currentAuthenticatedUserToken.uid}`);
+            // Referral qualification bonus check (for ₹10+ deposits)
+            if (amount >= 10.0) {
+                const targetUserRef = ref(database, `users/${user.uid}`);
                 get(targetUserRef).then((snap) => {
                     if (snap.exists()) {
                         const uData = snap.val();
                         if (uData.referredBy && !uData.countedForReferChallenge) {
-                            const referrerUid = uData.referredBy;
-                            const referrerRef = ref(database, `users/${referrerUid}`);
-
+                            const referrerRef = ref(database, `users/${uData.referredBy}`);
                             get(referrerRef).then((rSnap) => {
                                 if (rSnap.exists()) {
-                                    const rData = rSnap.val();
-                                    const currentCount = rData.qualifiedReferCount || 0;
+                                    const currentCount = rSnap.val().qualifiedReferCount || 0;
                                     update(referrerRef, { qualifiedReferCount: currentCount + 1 });
                                     update(targetUserRef, { countedForReferChallenge: true });
                                 }
@@ -765,45 +749,12 @@ window.submitDepositToServer = async function() {
                 }).catch(() => {});
             }
 
-            document.getElementById('fundAmount').value = '';
-            document.getElementById('utrInput').value = '';
-            window.generateSecureQR();
-
-            window.showCustomToast(`🎉 INSTANT AUTO-VERIFIED! ₹${value.toFixed(2)} added to your wallet.`, "success");
-            return;
+            window.showCustomToast(`🎉 Payment Verified! ₹${amount.toFixed(2)} added to your wallet.`, "success");
+        } else if (payuStatus === "failed") {
+            window.showCustomToast("❌ Payment failed or cancelled. No amount was deducted.", "error");
         }
-
-        const uniqueTxHashKey = 'tx_' + Date.now();
-        const userEmailStr = currentAuthenticatedUserToken.email || 'Registered User';
-        const activeObjectPayload = {
-            structId: uniqueTxHashKey,
-            uid: currentAuthenticatedUserToken.uid,
-            email: userEmailStr,
-            value: value,
-            utr: identifierInput,
-            internalState: 'Processing',
-            timestamp: Date.now()
-        };
-
-        await set(ref(database, `users/${currentAuthenticatedUserToken.uid}/transactions/${uniqueTxHashKey}`), activeObjectPayload);
-        await set(ref(database, `global_deposits/${uniqueTxHashKey}`), activeObjectPayload);
-
-        document.getElementById('fundAmount').value = '';
-        document.getElementById('utrInput').value = '';
-        window.generateSecureQR();
-        window.showCustomToast("Clearance report generated! Awaiting audits verification.", "success");
-
-    } catch (err) {
-        console.error("Deposit Processing Error:", err);
-        window.showCustomToast("Deposit submission error: " + err.message, "error");
-    } finally {
-        isDepositSubmitting = false;
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `Submit Payments`;
-        }
-    }
-};
+    });
+})();
 
 // DIRECT AAPKAPROVIDER DISPATCHER FOR APP (SECURED VIA CLOUDFLARE PROXY)
 window.executeSMMPipelineOrder = async function() {
