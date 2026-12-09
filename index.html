@@ -783,53 +783,67 @@
             </section>
 
             <!-- TAB 3: ADD DEPOSIT FUNDS CENTER -->
+
+
+<!-- TAB 3: ADD DEPOSIT FUNDS CENTER -->
             <section id="tab-addfunds" class="space-y-6 tab-content hidden">
                 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
                     <div class="xl:col-span-2 glass-panel p-5 sm:p-7 rounded-[32px] space-y-5">
-                        <div class="border-b border-white/10 pb-3">
-                            <h2 class="text-base sm:text-lg font-bold text-emerald-300 uppercase tracking-wider flex items-center space-x-2">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span>Wallet Settlement Clearance</span>
-                            </h2>
-                            <p class="text-xs text-pink-200 font-mono mt-0.5">Initialize and settle transactions via instant UPI QR</p>
+                        <div class="border-b border-white/10 pb-3 flex items-center justify-between">
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-emerald-300 uppercase tracking-wider flex items-center space-x-2">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>Instant PayU Auto-Deposit</span>
+                                </h2>
+                                <p class="text-xs text-pink-200 font-mono mt-0.5">Pay via PayU UPI QR — Balance adds automatically in seconds</p>
+                            </div>
+                            <span class="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold px-3 py-1 rounded-full">AUTO VERIFY</span>
                         </div>
 
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-[10px] uppercase font-bold text-pink-100 mb-2 tracking-wider">A. Specify Desired Amount (₹)</label>
+                                <label class="block text-[10px] uppercase font-bold text-pink-100 mb-2 tracking-wider">Specify Desired Amount (₹)</label>
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-indian-rupee-sign text-sm"></i></span>
-                                    <input type="number" id="fundAmount" placeholder="Enter INR value (Ex: 500)" class="w-full bg-black/40 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-white/20 focus:outline-none focus:border-emerald-400 text-white text-sm font-bold transition">
+                                    <input type="number" id="fundAmount" min="1" placeholder="Enter INR value (Ex: 100)" class="w-full bg-black/40 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-white/20 focus:outline-none focus:border-emerald-400 text-white text-sm font-bold transition">
                                 </div>
-                            </div>
-                            <div>
-                                <label class="block text-[10px] uppercase font-bold text-pink-100 mb-2 tracking-wider">B. Sender Name / PhonePe UPI Name</label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pink-300"><i class="fa-solid fa-user text-sm"></i></span>
-                                    <input type="text" id="utrInput" placeholder="Enter Your Name" class="w-full bg-black/40 pl-10 pr-4 py-3.5 sm:py-4 rounded-2xl border border-white/20 focus:outline-none focus:border-emerald-400 text-white text-sm font-semibold transition">
+                                <div class="flex flex-wrap gap-2 mt-2.5">
+                                    <button type="button" onclick="const el=document.getElementById('fundAmount'); el.value=50; el.dispatchEvent(new Event('input'));" class="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl text-xs font-mono font-bold text-white transition">₹50</button>
+                                    <button type="button" onclick="const el=document.getElementById('fundAmount'); el.value=100; el.dispatchEvent(new Event('input'));" class="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl text-xs font-mono font-bold text-white transition">₹100</button>
+                                    <button type="button" onclick="const el=document.getElementById('fundAmount'); el.value=200; el.dispatchEvent(new Event('input'));" class="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl text-xs font-mono font-bold text-white transition">₹200</button>
+                                    <button type="button" onclick="const el=document.getElementById('fundAmount'); el.value=500; el.dispatchEvent(new Event('input'));" class="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl text-xs font-mono font-bold text-white transition">₹500</button>
                                 </div>
-                                <p class="text-[9px] text-pink-200 font-mono mt-2 leading-relaxed">Apne PhonePe/Bank account me likha Sender Name .</p>
                             </div>
 
-                            <button id="submit-deposit-btn" class="w-full py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold uppercase tracking-widest text-xs rounded-2xl shadow-glow-emerald transition active:scale-[0.98]">
-                                Submit Payments
+                            <div class="bg-black/30 border border-white/10 p-3.5 rounded-2xl text-[11px] text-pink-100 font-mono space-y-1">
+                                <p class="text-emerald-300 font-bold"><i class="fa-solid fa-bolt mr-1.5"></i>No UTR or Sender Name Required!</p>
+                                <p class="text-pink-200/80">Click button below to open PayU Dynamic QR. Scan with PhonePe, GPay, or Paytm — your wallet updates automatically.</p>
+                            </div>
+
+                            <button id="submit-deposit-btn" type="button" class="w-full py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold uppercase tracking-widest text-xs rounded-2xl shadow-glow-emerald transition active:scale-[0.98] flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-qrcode text-sm"></i>
+                                <span>Generate PayU QR & Pay</span>
                             </button>
                         </div>
                     </div>
 
                     <div class="glass-panel p-6 rounded-[32px] flex flex-col items-center justify-center text-center space-y-4">
-                        <h3 class="text-xs uppercase font-black tracking-widest text-pink-100">Secure QR Matrix</h3>
+                        <h3 class="text-xs uppercase font-black tracking-widest text-pink-100">PayU Dynamic Gateway</h3>
 
-                        <div id="qrPrompt" class="text-pink-200 text-xs px-6 py-12 border border-dashed border-white/20 rounded-2xl w-full">
-                            <i class="fa-solid fa-qrcode text-4xl mb-3 text-pink-300 animate-pulse"></i>
-                            <p class="font-mono">Input a valid numerical currency amount in the left panel to invoke the UPI QR Vector.</p>
+                        <div id="qrPrompt" class="text-pink-200 text-xs px-5 py-8 border border-dashed border-white/20 rounded-2xl w-full space-y-2">
+                            <i class="fa-solid fa-qrcode text-4xl mb-1 text-emerald-400 animate-pulse"></i>
+                            <p class="font-mono text-white font-bold">100% Automated UPI QR</p>
+                            <p class="font-mono text-[11px] text-pink-200/80">Enter amount & click "Generate PayU QR & Pay" to scan official PayU QR code.</p>
                         </div>
 
-                        <div id="qrMatrixContainer" class="hidden p-3 bg-white rounded-2xl relative shadow-2xl">
-                            <img id="secureQrImg" src="" class="w-44 h-44 mx-auto" alt="UPI QR">
+                        <div id="qrMatrixContainer" class="hidden p-4 bg-black/40 border border-emerald-500/30 rounded-2xl w-full space-y-2">
+                            <img id="secureQrImg" src="" class="hidden w-44 h-44 mx-auto" alt="PayU QR">
+                            <i class="fa-solid fa-shield-halved text-3xl text-emerald-400"></i>
+                            <p class="text-xs font-bold text-white">Ready for PayU Checkout</p>
+                            <p class="text-[10px] font-mono text-pink-200">Supports GPay, PhonePe, Paytm, BHIM & all UPI apps</p>
                         </div>
 
-                        <div id="qrDataSummary" class="mt-2 text-[10px] font-mono font-bold bg-black/40 px-3.5 py-2 rounded-xl border border-white/10 text-emerald-300 hidden"></div>
+                        <div id="qrDataSummary" class="mt-2 text-xs font-mono font-bold bg-emerald-500/20 px-4 py-2 rounded-xl border border-emerald-500/40 text-emerald-300 hidden"></div>
                     </div>
                 </div>
 
@@ -843,7 +857,7 @@
                             <thead>
                             <tr class="text-pink-200 border-b border-white/10 text-[10px] font-mono uppercase bg-black/30">
                                 <th class="p-3">Value</th>
-                                <th class="p-3">Sender / UTR Ref</th>
+                                <th class="p-3">PayU Ref / UTR</th>
                                 <th class="p-3">Status</th>
                             </tr>
                             </thead>
@@ -857,6 +871,7 @@
                 </div>
             </section>
 
+            
             <!-- TAB 4: REFERRAL AFFILIATE CENTER -->
             <section id="tab-refer" class="tab-content hidden max-w-xl mx-auto">
                 <div class="glass-panel p-6 sm:p-8 rounded-[32px] text-center space-y-5 relative overflow-hidden">
